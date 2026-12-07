@@ -144,34 +144,74 @@ def extract_urls_from_tg_html(text):
         if u in seen: continue
         seen.add(u); out.append(u)
     return out
+TG_DOC_EXTS = {".html", ".txt", ".yaml", ".yml", ".json"}
+
 def load_tg_export_urls(dir_path):
-    if not dir_path.is_dir(): return []
+    """HTTP subscription URLs from TG HTML exports and plain node docs."""
+    if not dir_path.is_dir():
+        return []
     entries, seen = [], set()
-    for html_path in sorted(dir_path.glob("*.html")):
-        try: text = html_path.read_text(encoding="utf-8", errors="replace")
+    for path in sorted(dir_path.iterdir()):
+        if not path.is_file():
+            continue
+        name = path.name
+        if name.startswith(".") or name.lower() == "readme.md":
+            continue
+        if path.suffix.lower() not in TG_DOC_EXTS:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
         except Exception as e:
-            print(f"  WARN tg html {html_path.name}: {e}"); continue
-        urls = extract_urls_from_tg_html(text)
-        print(f"TG export {html_path.name}: {len(urls)} urls")
+            print(f"  WARN tg urls {name}: {e}")
+            continue
+        if path.suffix.lower() == ".html":
+            urls = extract_urls_from_tg_html(text)
+        else:
+            urls = re.findall(r"https?://[^\s<>\"']+", text)
+        n = 0
         for u in urls:
-            if u in seen: continue
-            seen.add(u); entries.append((u, f"tg:{html_path.name}"))
+            u = u.strip().rstrip(").,;'\"")
+            if not u.startswith("http") or TG_SKIP_URL_RE.search(u):
+                continue
+            if "#http" in u:
+                u = u.split("#", 1)[0]
+            if u in seen:
+                continue
+            seen.add(u)
+            entries.append((u, f"tg:{name}"))
+            n += 1
+        if n:
+            print(f"TG export URLs {name}: {n}")
     return entries
 
 def load_tg_share_proxies(dir_path: Path) -> list:
+    """Share-link / Clash proxies from TG HTML and txt/yaml node docs."""
     if not dir_path.is_dir():
         return []
     out = []
-    for html_path in sorted(dir_path.glob("*.html")):
-        try:
-            text = html_path.read_text(encoding="utf-8", errors="replace")
-        except Exception as e:
-            print(f"  WARN tg share {html_path.name}: {e}")
+    for path in sorted(dir_path.iterdir()):
+        if not path.is_file():
             continue
-        found = parse_share_links(text)
+        name = path.name
+        if name.startswith(".") or name.lower() == "readme.md":
+            continue
+        if path.suffix.lower() not in TG_DOC_EXTS:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8", errors="replace")
+        except Exception as e:
+            print(f"  WARN tg share {name}: {e}")
+            continue
+        found = extract_proxies(text)
         if found:
-            print(f"TG share-links {html_path.name}: {len(found)}")
+            print(f"TG YAML {name}: {len(found)} proxies")
             out.extend(found)
+            continue
+        if "://" in text and any(x in text for x in ("vless://", "ss://", "trojan://", "vmess://", "hysteria2://", "hy2://", "anytls://")):
+            links = parse_share_links(text)
+            if links:
+                print(f"TG share-links {name}: {len(links)} proxies")
+                out.extend(links)
     return out
 
 def clean_proxy(p, index):
