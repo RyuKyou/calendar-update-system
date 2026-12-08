@@ -1,63 +1,23 @@
-=== 精選單節點完整配置 (20條，優先壽命/Reality/HY2，避開高風險地區) ===
+# Selected 20 single nodes - Priority: Longevity, Reality/Hy2, UDP, non-CN/TW/HK/MO/VN/TH
+# Prefer JP/SG/KR/US/EU
 
-1. Hysteria2 France (stable, UDP, strong obfuscation)
-hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&sni=www.bing.com#FR-HY2-Stable
-
-2. VLESS Reality US (XTLS Vision, high security)
-vless://140d6fc9-2c6d-41bd-a487-182b52c0184f@45.61.186.3:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=caissuers.microsoft.com&fp=firefox&pbk=rA1BaV8FUcTMs25jXCZkUV3DG0-NQEFmvVHdPlUXAHI&sid=d898752d58acbfe0&type=tcp#US-Reality-Vision
-
-3. VLESS Reality DE (Germany, low latency potential)
-vless://9e42c913-9d18-46ba-8017-93bcd6fce6c2@152.53.182.222:8443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.github.com&fp=firefox&pbk=KUQhgWGcF7u_dkKk4O4gULb6yydXNfooDq13yiTtbFU&sid=10e6b484e4ec&type=tcp#DE-Reality
-
-4. VLESS Reality FR (France, Vision)
-vless://3fca127d-f515-4afe-8742-32478fc784e4@9.247.23.186:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=crops-video.download&fp=firefox&pbk=SbVKOEMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEE7YnRc&type=tcp#FR-Reality-Vision
-
-5. VLESS Reality FI (Finland)
-vless://22ddd10f-c3c9-5f31-a315-1b8928b4a38c@77.83.247.149:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.cloudflare.com&fp=firefox&pbk=RBmcBDC4gj5zS6ow-9FruHxjNWY1oGDymnROUusT_AA&sid=1b430b2d&type=tcp#FI-Reality
-
-6. Hysteria2 Netherlands (tested stable)
-hysteria2://gf1:gfhysteria2024@5.129.235.85:443?insecure=1&sni=www.linux.com#NL-HY2
-
-7. Hysteria2 Switzerland
-hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=www.bing.com#CH-HY2
-
-8. VLESS Reality SG (Singapore, preferred Asia)
-vless://49b91402-f8e3-4390-9d7b-b7eddc2684a4@47.84.226.221:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.samsung.com&fp=chrome&pbk=gVQsvRtzd77zlvKW4Gk0dAOJNPRa7cfN1-jVe_AJ8Bo&sid=e1c483f9d4437d42&type=tcp#SG-Reality
-
-9. VLESS Reality JP
-vless://e7109e79-7211-445a-a8e5-8a2c914bee9c@46.250.250.149:2053?encryption=none&security=reality&sni=www.cloudflare.com&fp=ios&pbk=zitRNbwTR9MOToLwIhWjBsSfPD1h4ZJqOXLaLq_anGE&type=tcp#JP-Reality
-
-10. VLESS Reality KR (South Korea)
-vless://97b915bb-f536-4565-8044-8c11b6cf8fd7@151.245.106.49:2053?encryption=none&security=reality&sni=www.cloudflare.com&fp=ios&pbk=x5_irOppHeO29eglqk9Nia4vHuYNEtzl6hSaSJlG_nY&sid=c78cf8492031bfb0&type=tcp#KR-Reality
-
-11. Hysteria2 Japan
-hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1&sni=bing.com#JP-HY2
-
-12. Hysteria2 Singapore
-hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1#SG-HY2
-
-13. VLESS Reality AU
-vless://3c778768-d511-4221-8be3-3eba45640e9e@51.161.204.242:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.cloudflare.com&fp=firefox&pbk=l0I4SmPtUDyjp1PAeSxBJ5qr9vubCOl9w3b-eDI4x24&sid=d432fe14bbdc17f6&type=tcp#AU-Reality
-
-14. VLESS Reality PL (Poland)
-vless://05488656-d4bf-4634-8b2e-e4ff5a56c7e2@82.118.22.161:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.cloudflare.com&fp=firefox&pbk=xY1KpNxaIGmi6jfeudYQ_aaLGQqWK_uHStnwUFd2_2E&sid=fa3ea655619a3e78&type=tcp#PL-Reality
-
-15. Hysteria2 Germany
-hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.57:13337?insecure=1&sni=mother-earth.fyi#DE-HY2
-
-16. VLESS Reality SE (Sweden)
-vless://adef9c8a-7d40-45c6-86a5-83aa26990e25@196.198.111.197:8443?encryption=none&flow=xtls-rprx-vision&security=tls&sni=6b128932-v4.cervantes.org.uk&type=tcp#SE-VLESS
-
-17. Hysteria2 South Korea
-hysteria2://7e68e32f-8015-4f37-9082-70e8b0b58043@3.36.78.57:443?insecure=1&sni=www.bing.com#KR-HY2
-
-18. VLESS Reality CA (Canada)
-vless://ca52e2b6-fb9f-4dac-b6dc-49da9923f251@209.200.246.148:443?encryption=none&security=reality&sni=www.cloudflare.com&fp=chrome&pbk=...&type=tcp#CA-Reality (partial from source, verify)
-
-19. Hysteria2 Romania (backup)
-hysteria2://gf1:gfhysteria2024@185.156.44.99:443?insecure=1#RO-HY2
-
-20. VLESS Reality EE (Estonia)
-vless://adef9c8a-7d40-45c6-86a5-83aa26990e25@196.198.111.197:8443?encryption=none&flow=xtls-rprx-vision&type=tcp&sni=6b128932-v4.cervantes.org.uk#EE-VLESS-Backup
-
-注：以上节點取自近期公开测试源，優先 Reality/HY2、UDP、非高風險地區。实际可用性随时间变化，建议搭配多个订阅使用，并定期检查。避免长期依赖单一节点。
+1. vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=tcp&packetEncoding=none&sni=www.microsoft.com&fp=firefox&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8#🇯🇵 Japan Reality Vision stable
+2. hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=off#🇸🇬 Singapore Hy2 UDP
+3. hysteria2://3d7634af8cb2c6cb4bac1c0efad8b43d@152.67.200.82:50160?insecure=1&sni=speedtest.tinkoff.ru#🇰🇷 Korea Hy2
+4. hysteria2://maintell@152.70.237.123:2053?insecure=1&sni=off#🇰🇷 Korea Hy2 stable
+5. hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?insecure=1&obfs=salamander&obfs-password=b42d90fa667942aebc734d60&sni=hy2-au2.whuiy.xyz&mport=20000,20000-30000#🇦🇺 Australia Hy2
+6. hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&sni=13.36.234.11#🇫🇷 France Hy2
+7. hysteria2://AIcYjw5Oc9Rrrr9SGDUBbBIC@38.76.150.108:36712?insecure=1&sni=38.76.150.108#🇺🇸 US Hy2
+8. hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=www.bing.com#🇨🇭 Switzerland Hy2 28/28 stable
+9. hysteria2://github.com/Alvin9999-newpac/fanqiang@62.210.7.139:60111?insecure=1&sni=bing.com#🇫🇷 France Hy2 high speed
+10. hysteria2://dongtaiwang.com@2001:bc8:32d7:17b::13:22000?insecure=1&alpn=h3&sni=www.microsoft.com#🇫🇷 France Hy2 IPv6
+11. hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@uk-tube-01.stre4m.net:13337?insecure=1&sni=mother-earth.fyi#🇩🇪 Germany Hy2
+12. hysteria2://gf1:gfhysteria2024@5.129.235.85:443?insecure=1&sni=www.linux.com#🇳🇱 Netherlands Hy2
+13. vless://5f4e9bd0-4c9a-416b-92c3-ca43174728de@104.20.0.89:2053?security=tls&type=ws&path=%2F&host=farsnewsir.pages.dev&packetEncoding=xudp&sni=farsnewsir.pages.dev&fp=firefox&encryption=none#🇯🇵 Japan VLESS WS
+14. vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=raw&packetEncoding=xudp&sni=www.microsoft.com&fp=chrome&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8&encryption=none#🇯🇵 Japan Reality raw
+15. hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=138.2.73.238#🇸🇬 Singapore Hy2 alt
+16. hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1#🇰🇷 Korea Hy2
+17. hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?insecure=1&sni=vpn-us-004.fastervpn.world#🇺🇸 US Hy2
+18. hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?insecure=1&obfs=salamander&obfs-password=b42d90fa667942aebc734d60&sni=hy2-au2.whuiy.xyz#🇦🇺 Australia Hy2 alt
+19. ss://MjAyMi1ibGFrZTMtY2hhY2hhMjAtcG9seTEzMDU6OHlPM0FOV2VmdXVHczFsUktYRUNRQTFGRWh4bFdGVjJwcFFNY0JhWm81WT0@47.245.174.67:443#🇩🇪 Germany SS 2022 high speed
+20. hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=140.238.213.114#🇨🇭 Switzerland Hy2 stable
