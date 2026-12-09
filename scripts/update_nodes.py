@@ -239,7 +239,6 @@ def clean_proxy(p, index):
             return None
         if not pbk and ("public-key" in ro or "public_key" in ro):
             return None
-        # short-id: normalize + strict validate (invalid short-id breaks whole provider load)
         sid_raw = ro.get("short-id", ro.get("short_id", ""))
         if sid_raw is None:
             sid = ""
@@ -247,11 +246,10 @@ def clean_proxy(p, index):
             sid = str(sid_raw).strip()
         if not REALITY_SID_RE.fullmatch(sid):
             return None
-        # rewrite normalized reality-opts only
         clean_ro = {}
         if pbk:
             clean_ro["public-key"] = _Quoted(pbk)
-        clean_ro["short-id"] = _Quoted(sid)  # always quoted string in YAML
+        clean_ro["short-id"] = _Quoted(sid)
         p["reality-opts"] = clean_ro
     elif ro is not None and ro != {}:
         return None
@@ -267,6 +265,146 @@ def extract_proxies(text):
         c = clean_proxy(item, i)
         if c: out.append(c)
     return out
+
+def decode_maybe_base64(text: str) -> str:
+    """If body looks like pure base64 of share-links / yaml, decode it."""
+    t = (text or "").strip()
+    if len(t) < 40:
+        return text
+    compact = re.sub(r"\s+", "", t)
+    if not re.fullmatch(r"[A-Za-z0-9+/=_-]+", compact):
+        return text
+    pad = "=" * ((4 - len(compact) % 4) % 4)
+    dec = ""
+    try:
+        dec = base64.urlsafe_b64decode(compact + pad).decode("utf-8", "replace")
+    except Exception:
+        try:
+            dec = base64.b64decode(compact + pad).decode("utf-8", "replace")
+        except Exception:
+            return text
+    if any(x in dec for x in ("://", "proxies:", "outbounds", "server:")):
+        return dec
+    return text
+
+def extract_singbox_outbounds(text: str) -> list:
+    """Convert sing-box outbounds JSON into Clash-style proxy dicts."""
+    try:
+        data = json.loads(text)
+    except Exception:
+        return []
+    if not isinstance(data, dict):
+        return []
+    raw = data.get("outbounds") or []
+    if not isinstance(raw, list):
+        return []
+    out = []
+    for i, o in enumerate(raw):
+        if not isinstance(o, dict):
+            continue
+        t = str(o.get("type") or "").lower()
+        if t in ("selector", "urltest", "direct", "block", "dns", "shadowsocks", "vmess"):
+            continue
+        name = str(o.get("tag") or o.get("name") or f"sb-{i}")
+        server = o.get("server")
+        port = o.get("server_port") or o.get("port")
+        if not server or not port:
+            continue
+        try:
+            port = int(port)
+        except (TypeError, ValueError):
+            continue
+        p = None
+        if t == "vless":
+            p = {
+                "name": name, "type": "vless", "server": server, "port": port,
+                "uuid": str(o.get("uuid") or ""), "udp": True,
+            }
+            if o.get("flow"):
+                p["flow"] = o["flow"]
+            tls = o.get("tls") or {}
+            if isinstance(tls, dict) and tls.get("enabled"):
+                p["tls"] = True
+                p["servername"] = tls.get("server_name") or ""
+                utls = tls.get("utls") or {}
+                if isinstance(utls, dict) and utls.get("fingerprint"):
+                    p["client-fingerprint"] = utls["fingerprint"]
+                reality = tls.get("reality") or {}
+                if isinstance(reality, dict) and reality.get("enabled"):
+                    p["reality-opts"] = {
+                        "public-key": str(reality.get("public_key") or ""),
+                        "short-id": str(reality.get("short_id") or ""),
+                    }
+            transport = o.get("transport") or {}
+            if isinstance(transport, dict):
+                tt = str(transport.get("type") or "").lower()
+                if tt == "ws":
+                    p["network"] = "ws"
+                    wo = {"path": transport.get("path") or "/"}
+                    headers = transport.get("headers") or {}
+                    if headers:
+                        wo["headers"] = headers
+                    p["ws-opts"] = wo
+                elif tt == "grpc":
+                    p["network"] = "grpc"
+                    p["grpc-opts"] = {"grpc-service-name": transport.get("service_name") or ""}
+        elif t in ("hysteria2", "hy2"):
+            p = {
+                "name": name, "type": "hysteria2", "server": server, "port": port,
+                "password": str(o.get("password") or o.get("auth") or ""),
+            }
+            tls = o.get("tls") or {}
+            if isinstance(tls, dict):
+                p["sni"] = tls.get("server_name") or ""
+                if tls.get("insecure"):
+                    p["skip-cert-verify"] = True
+                alpn = tls.get("alpn")
+                if alpn:
+                    p["alpn"] = alpn if isinstance(alpn, list) else [alpn]
+            if o.get("up_mbps"):
+                p["up"] = f"{o['up_mbps']} Mbps"
+            if o.get("down_mbps"):
+                p["down"] = f"{o['down_mbps']} Mbps"
+        elif t == "trojan":
+            p = {
+                "name": name, "type": "trojan", "server": server, "port": port,
+                "password": str(o.get("password") or ""), "udp": True,
+            }
+            tls = o.get("tls") or {}
+            if isinstance(tls, dict):
+                p["sni"] = tls.get("server_name") or ""
+                if tls.get("insecure"):
+                    p["skip-cert-verify"] = True
+        elif t == "anytls":
+            p = {
+                "name": name, "type": "anytls", "server": server, "port": port,
+                "password": str(o.get("password") or ""),
+            }
+            tls = o.get("tls") or {}
+            if isinstance(tls, dict):
+                p["sni"] = tls.get("server_name") or ""
+                if tls.get("insecure"):
+                    p["skip-cert-verify"] = True
+        if not p:
+            continue
+        c = clean_proxy(p, i)
+        if c:
+            out.append(c)
+    print(f"Sing-box outbounds parse: {len(out)} proxies")
+    return out
+
+def extract_all_proxies(text: str) -> list:
+    """Unified extract: base64 unwrap → Clash YAML → sing-box → share links."""
+    text = decode_maybe_base64(text)
+    found = extract_proxies(text)
+    if found:
+        return found
+    found = extract_singbox_outbounds(text)
+    if found:
+        return found
+    if "://" in text and any(x in text for x in ("vless://", "ss://", "trojan://", "vmess://", "hysteria2://", "hy2://", "anytls://")):
+        return parse_share_links(text)
+    return []
 
 def parse_share_links(text: str) -> list:
     out = []
@@ -311,6 +449,32 @@ def parse_share_links(text: str) -> list:
                     wo = {"path": unquote(q.get("path") or "/")}
                     if q.get("host"): wo["headers"] = {"Host": q["host"]}
                     p["ws-opts"] = wo
+                c = clean_proxy(p, i)
+                if c: out.append(c)
+            elif line.startswith("hysteria2://") or line.startswith("hy2://"):
+                u = urlparse(line)
+                password, host, port = unquote(u.username or ""), u.hostname, u.port
+                if not password or not host or not port: continue
+                q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                name = unquote(u.fragment) if u.fragment else f"hy2-{i}"
+                p = {"name": name, "type": "hysteria2", "server": host, "port": int(port),
+                     "password": password, "sni": q.get("sni") or ""}
+                if q.get("insecure") in ("1", "true", "True"):
+                    p["skip-cert-verify"] = True
+                c = clean_proxy(p, i)
+                if c: out.append(c)
+            elif line.startswith("anytls://"):
+                u = urlparse(line)
+                password, host, port = unquote(u.username or ""), u.hostname, u.port
+                if not password or not host or not port: continue
+                q = {k: v[0] for k, v in parse_qs(u.query).items()}
+                name = unquote(u.fragment) if u.fragment else f"anytls-{i}"
+                p = {"name": name, "type": "anytls", "server": host, "port": int(port),
+                     "password": password, "sni": q.get("sni") or "", "udp": True}
+                if q.get("insecure") in ("1", "true", "True"):
+                    p["skip-cert-verify"] = True
+                if q.get("fp"):
+                    p["client-fingerprint"] = q["fp"]
                 c = clean_proxy(p, i)
                 if c: out.append(c)
             elif line.startswith("ss://"):
@@ -530,7 +694,7 @@ def main():
             print(f"[{i}/{len(web_entries)}] Fetch web {url}")
             r = requests.get(url, timeout=35)
             r.raise_for_status()
-            found = extract_proxies(r.text)
+            found = extract_all_proxies(r.text)
             print(f"  -> {len(found)} ({desc})")
             web_proxies.extend(found)
         except Exception as e:
