@@ -83,6 +83,19 @@ CC_PATTERNS = [
 ]
 TG_SKIP_URL_RE = re.compile(r"(t\.me/|telegram|register\?|matcha\.su|kitty\.work|luoyun)", re.I)
 
+# Web sources that skip probe: dedupe + geo + protocol only, keep original names
+DIRECT_SOURCE_MARKERS = (
+    "free18/v2ray",
+    "raw.githubusercontent.com/free18/",
+    "awesome-vpn/awesome-vpn",
+    "cdn.jsdelivr.net/gh/awesome-vpn/",
+    "stymei.445569.xyz",
+)
+
+def is_direct_source(url: str) -> bool:
+    u = (url or "").lower()
+    return any(m.lower() in u for m in DIRECT_SOURCE_MARKERS)
+
 def proxy_blob(p):
     return " ".join(str(p.get(k) or "") for k in ("name", "server", "servername", "sni", "host"))
 def detect_cc(p):
@@ -603,6 +616,10 @@ def format_label_upload(p):
     region = CC_ZH.get(detect_cc(p), "未知")
     return f"{region} {base}"
 
+def format_label_direct(p):
+    """Keep original name (sanitized only) for trusted direct sources."""
+    return scrub_display_name(str(p.get("name") or "node"))
+
 def build_config(selected, cap):
     seen_names, unique = set(), []
     stats = {"anytls": 0, "hy2": 0, "vless": 0, "trojan": 0, "low": 0, "preferred": 0, "beyond": 0, "upload": 0}
@@ -625,8 +642,12 @@ def build_config(selected, cap):
         if is_upload: stats["upload"] += 1
         regions[CC_ZH.get(detect_cc(p), "未知")] += 1
         if is_upload:
-            label = format_label_upload(p)
-            lights["upload"] += 1
+            if p.pop("_direct", False):
+                label = format_label_direct(p)
+                lights["direct"] += 1
+            else:
+                label = format_label_upload(p)
+                lights["upload"] += 1
         else:
             display = float(be_ms) if beyond else float(o_ms or 0)
             lights[latency_emoji(display)] += 1
@@ -650,7 +671,7 @@ def build_config(selected, cap):
         f"# Ryukyou nodes | updated {now} | count={len(unique)} | hard_cap={cap} | "
         f"Beyond[Be]={stats['beyond']} | lights={dict(lights)} | regions={dict(regions)} | "
         f"anytls={stats['anytls']} hy2={stats['hy2']} vless={stats['vless']} trojan={stats['trojan']} low={stats['low']}\n"
-        f"# upload_direct={stats['upload']} | no ss/ssr/vmess | reality short-id validated\n"
+        f"# upload_direct={stats['upload']} | direct_no_probe | no ss/ssr/vmess | reality short-id validated\n"
     )
     return header + yaml.dump(cfg, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
@@ -689,16 +710,28 @@ def main():
         raise SystemExit("No sources")
 
     web_proxies = []
+    direct_proxies = []
     for i, (url, desc) in enumerate(web_entries, 1):
         try:
             print(f"[{i}/{len(web_entries)}] Fetch web {url}")
             r = requests.get(url, timeout=35)
             r.raise_for_status()
             found = extract_all_proxies(r.text)
-            print(f"  -> {len(found)} ({desc})")
-            web_proxies.extend(found)
+            if is_direct_source(url):
+                for p in found:
+                    p = dict(p)
+                    p["_direct"] = True
+                    direct_proxies.append(p)
+                print(f"  -> {len(found)} DIRECT skip-probe ({desc})")
+            else:
+                print(f"  -> {len(found)} ({desc})")
+                web_proxies.extend(found)
         except Exception as e:
             print(f"  WARN: {e}")
+
+    # Trusted web sources join priority path (no TCP/deep/R2S probe)
+    priority_proxies = list(priority_proxies) + list(direct_proxies)
+    print(f"Direct-source proxies (no probe): {len(direct_proxies)}")
 
     prev_final = load_previous_final(out_dir / "clash_clean.yaml")
     prev_keys = {proxy_key(p) for p in prev_final}
