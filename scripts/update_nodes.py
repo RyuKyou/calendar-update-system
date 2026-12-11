@@ -16,7 +16,7 @@ import requests, yaml
 VALID_NETWORKS = {"tcp", "udp", "ws", "http", "h2", "grpc", "raw"}
 CONNECT_TIMEOUT = 6.0
 MAX_WORKERS = 40
-MAX_NODES = 998
+MAX_NODES = 300
 CN_PROBE_MAX_AGE_HOURS = 36
 REALITY_PBK_RE = re.compile(r"^[A-Za-z0-9_-]{40,50}={0,2}$")
 # Xray/mihomo: short-id hex, length 0..16 and typically even; empty allowed
@@ -83,7 +83,7 @@ CC_PATTERNS = [
 ]
 TG_SKIP_URL_RE = re.compile(r"(t\.me/|telegram|register\?|matcha\.su|kitty\.work|luoyun)", re.I)
 
-# Web sources that skip probe: dedupe + geo + protocol only, keep original names
+# Web sources: simple TCP on GitHub, merge after Be, keep original names
 DIRECT_SOURCE_MARKERS = (
     "free18/v2ray",
     "raw.githubusercontent.com/free18/",
@@ -160,7 +160,6 @@ def extract_urls_from_tg_html(text):
 TG_DOC_EXTS = {".html", ".txt", ".yaml", ".yml", ".json"}
 
 def load_tg_export_urls(dir_path):
-    """HTTP subscription URLs from TG HTML exports and plain node docs."""
     if not dir_path.is_dir():
         return []
     entries, seen = [], set()
@@ -198,7 +197,6 @@ def load_tg_export_urls(dir_path):
     return entries
 
 def load_tg_share_proxies(dir_path: Path) -> list:
-    """Share-link / Clash proxies from TG HTML and txt/yaml node docs."""
     if not dir_path.is_dir():
         return []
     out = []
@@ -280,7 +278,6 @@ def extract_proxies(text):
     return out
 
 def decode_maybe_base64(text: str) -> str:
-    """If body looks like pure base64 of share-links / yaml, decode it."""
     t = (text or "").strip()
     if len(t) < 40:
         return text
@@ -301,7 +298,6 @@ def decode_maybe_base64(text: str) -> str:
     return text
 
 def extract_singbox_outbounds(text: str) -> list:
-    """Convert sing-box outbounds JSON into Clash-style proxy dicts."""
     try:
         data = json.loads(text)
     except Exception:
@@ -329,10 +325,8 @@ def extract_singbox_outbounds(text: str) -> list:
             continue
         p = None
         if t == "vless":
-            p = {
-                "name": name, "type": "vless", "server": server, "port": port,
-                "uuid": str(o.get("uuid") or ""), "udp": True,
-            }
+            p = {"name": name, "type": "vless", "server": server, "port": port,
+                 "uuid": str(o.get("uuid") or ""), "udp": True}
             if o.get("flow"):
                 p["flow"] = o["flow"]
             tls = o.get("tls") or {}
@@ -362,10 +356,8 @@ def extract_singbox_outbounds(text: str) -> list:
                     p["network"] = "grpc"
                     p["grpc-opts"] = {"grpc-service-name": transport.get("service_name") or ""}
         elif t in ("hysteria2", "hy2"):
-            p = {
-                "name": name, "type": "hysteria2", "server": server, "port": port,
-                "password": str(o.get("password") or o.get("auth") or ""),
-            }
+            p = {"name": name, "type": "hysteria2", "server": server, "port": port,
+                 "password": str(o.get("password") or o.get("auth") or "")}
             tls = o.get("tls") or {}
             if isinstance(tls, dict):
                 p["sni"] = tls.get("server_name") or ""
@@ -379,20 +371,16 @@ def extract_singbox_outbounds(text: str) -> list:
             if o.get("down_mbps"):
                 p["down"] = f"{o['down_mbps']} Mbps"
         elif t == "trojan":
-            p = {
-                "name": name, "type": "trojan", "server": server, "port": port,
-                "password": str(o.get("password") or ""), "udp": True,
-            }
+            p = {"name": name, "type": "trojan", "server": server, "port": port,
+                 "password": str(o.get("password") or ""), "udp": True}
             tls = o.get("tls") or {}
             if isinstance(tls, dict):
                 p["sni"] = tls.get("server_name") or ""
                 if tls.get("insecure"):
                     p["skip-cert-verify"] = True
         elif t == "anytls":
-            p = {
-                "name": name, "type": "anytls", "server": server, "port": port,
-                "password": str(o.get("password") or ""),
-            }
+            p = {"name": name, "type": "anytls", "server": server, "port": port,
+                 "password": str(o.get("password") or "")}
             tls = o.get("tls") or {}
             if isinstance(tls, dict):
                 p["sni"] = tls.get("server_name") or ""
@@ -407,7 +395,6 @@ def extract_singbox_outbounds(text: str) -> list:
     return out
 
 def extract_all_proxies(text: str) -> list:
-    """Unified extract: base64 unwrap → Clash YAML → sing-box → share links."""
     text = decode_maybe_base64(text)
     found = extract_proxies(text)
     if found:
@@ -617,7 +604,6 @@ def format_label_upload(p):
     return f"{region} {base}"
 
 def format_label_direct(p):
-    """Keep original name (sanitized only) for trusted direct sources."""
     return scrub_display_name(str(p.get("name") or "node"))
 
 def build_config(selected, cap):
@@ -671,7 +657,7 @@ def build_config(selected, cap):
         f"# Ryukyou nodes | updated {now} | count={len(unique)} | hard_cap={cap} | "
         f"Beyond[Be]={stats['beyond']} | lights={dict(lights)} | regions={dict(regions)} | "
         f"anytls={stats['anytls']} hy2={stats['hy2']} vless={stats['vless']} trojan={stats['trojan']} low={stats['low']}\n"
-        f"# upload_direct={stats['upload']} | direct_no_probe | no ss/ssr/vmess | reality short-id validated\n"
+        f"# upload_direct={stats['upload']} | direct_simple_tcp_after_Be | no ss/ssr/vmess | reality short-id validated\n"
     )
     return header + yaml.dump(cfg, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
@@ -722,16 +708,14 @@ def main():
                     p = dict(p)
                     p["_direct"] = True
                     direct_proxies.append(p)
-                print(f"  -> {len(found)} DIRECT skip-probe ({desc})")
+                print(f"  -> {len(found)} DIRECT (simple TCP later) ({desc})")
             else:
                 print(f"  -> {len(found)} ({desc})")
                 web_proxies.extend(found)
         except Exception as e:
             print(f"  WARN: {e}")
 
-    # Trusted web sources join priority path (no TCP/deep/R2S probe)
-    priority_proxies = list(priority_proxies) + list(direct_proxies)
-    print(f"Direct-source proxies (no probe): {len(direct_proxies)}")
+    print(f"Direct-source raw proxies: {len(direct_proxies)}")
 
     prev_final = load_previous_final(out_dir / "clash_clean.yaml")
     prev_keys = {proxy_key(p) for p in prev_final}
@@ -759,16 +743,37 @@ def main():
     prio_geo = kept_u
     print(f"Upload/TG after geo+proto: {len(prio_geo)} (dropped_legacy={dropped_u})")
 
+    dir_dedup, seen_d = [], set()
+    for p in direct_proxies:
+        k = proxy_key(p)
+        if k in seen_d or k in seen_p:
+            continue
+        seen_d.add(k)
+        dir_dedup.append(p)
+    dir_geo = filter_blocked_exit_servers(dir_dedup)
+    dir_kept = []
+    for p in dir_geo:
+        t = str(p.get("type") or "").lower()
+        if t in DROP_TYPES:
+            continue
+        if t and t not in UPLOAD_KEEP and t not in ("wireguard",):
+            continue
+        dir_kept.append(p)
+    print(f"Direct after geo+proto: {len(dir_kept)}; simple TCP probe ...")
+    dir_alive = probe_alive(dir_kept)
+    dir_alive.sort(key=lambda x: (type_priority(x[0]), x[1]))
+    print(f"Direct TCP reachable: {len(dir_alive)}")
+
     web_dedup, seen_w = [], set()
     for p in web_proxies:
         k = proxy_key(p)
-        if k in seen_w or k in seen_p:
+        if k in seen_w or k in seen_p or k in seen_d:
             continue
         seen_w.add(k)
         web_dedup.append(p)
     for p in prev_final:
         k = proxy_key(p)
-        if k in seen_w or k in seen_p:
+        if k in seen_w or k in seen_p or k in seen_d:
             continue
         seen_w.add(k)
         web_dedup.append(p)
@@ -793,6 +798,7 @@ def main():
         "source_url_count": len(web_entries),
         "sticky_seed": len(prev_final),
         "upload_direct": len(prio_geo),
+        "direct_tcp": len(dir_alive),
     }, ensure_ascii=False, indent=2), encoding="utf-8")
 
     path_map = load_path_probe(Path(args.cn_probe))
@@ -823,32 +829,61 @@ def main():
     web_selected = select_usable(alive, path_map, deep, cap)
     print(f"Web deep selected: {len(web_selected)}")
 
+    # Final merge: 1 Be  2 direct TCP  3 upload/tg  4 other web ; cap 300
     selected, seen_final = [], set()
-    for p in prio_geo:
+
+    def _try_add(p, o_ms, be_ms, is_upload):
+        if len(selected) >= cap:
+            return False
         k = proxy_key(p)
         if k in seen_final:
-            continue
+            return False
         if str(p.get("type") or "").lower() in DROP_TYPES:
-            continue
+            return False
         seen_final.add(k)
-        selected.append((p, 0.0, None, True))
-        if len(selected) >= cap:
-            break
-    if len(selected) < cap:
-        for item in web_selected:
-            p = item[0]
-            k = proxy_key(p)
-            if k in seen_final:
-                continue
-            if str(p.get("type") or "").lower() in DROP_TYPES:
-                continue
-            seen_final.add(k)
-            o_ms, be_ms = item[1], item[2]
-            selected.append((p, o_ms, be_ms, False))
-            if len(selected) >= cap:
-                break
+        selected.append((p, o_ms, be_ms, is_upload))
+        return True
 
-    print(f"Final selected: {len(selected)}/{cap} (upload={sum(1 for x in selected if x[3])} web={sum(1 for x in selected if not x[3])})")
+    be_added = 0
+    for item in web_selected:
+        p, o_ms, be_ms = item[0], item[1], item[2]
+        if be_ms is None:
+            continue
+        if _try_add(p, o_ms, be_ms, False):
+            be_added += 1
+    print(f"Merge Be: {be_added}")
+
+    dir_added = 0
+    for p, ms in dir_alive:
+        p = dict(p)
+        p["_direct"] = True
+        if _try_add(p, float(ms), None, True):
+            dir_added += 1
+    print(f"Merge direct: {dir_added}")
+
+    up_added = 0
+    for p in prio_geo:
+        if _try_add(p, 0.0, None, True):
+            up_added += 1
+    print(f"Merge upload/tg: {up_added}")
+
+    web_added = 0
+    for item in web_selected:
+        p, o_ms, be_ms = item[0], item[1], item[2]
+        if be_ms is not None:
+            continue
+        if _try_add(p, o_ms, be_ms, False):
+            web_added += 1
+    print(f"Merge other-web: {web_added}")
+
+    if len(selected) > cap:
+        selected.sort(key=lambda x: (type_priority(x[0]), 0 if x[2] is not None else 1))
+        selected = selected[:cap]
+
+    print(
+        f"Final selected: {len(selected)}/{cap} "
+        f"(be={be_added} direct={dir_added} upload={up_added} web={web_added})"
+    )
     (out_dir / "clash_clean.yaml").write_text(build_config(selected, cap), encoding="utf-8")
     be_n = sum(1 for x in selected if (not x[3]) and x[2] is not None)
     up_n = sum(1 for x in selected if x[3])
@@ -856,7 +891,7 @@ def main():
     sticky_kept = sum(1 for x in selected if proxy_key(x[0]) in prev_keys)
     (out_dir / "nodes_stats.txt").write_text(
         f"updated={datetime.now(timezone.utc).isoformat()}\nsource_urls={len(web_entries)}\n"
-        f"final_count={len(selected)} upload_direct={up_n} final_beyond_Be={be_n} hard_cap={cap}\n"
+        f"final_count={len(selected)} upload_direct={up_n} final_beyond_Be={be_n} hard_cap={cap} direct_tcp={dir_added}\n"
         f"deep_pass={len(deep)} path_ok={len(path_map)} sticky_seed={len(prev_final)} sticky_kept={sticky_kept}\n"
         f"types={dict(type_c)}\n", encoding="utf-8")
     print(f"Sticky kept: {sticky_kept}/{len(prev_final)}"); print("Done.")
