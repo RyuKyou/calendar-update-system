@@ -1,66 +1,52 @@
-# Selected Single Nodes (2026-12-14) - Priority: Longevity > Obfuscation (Reality/Hy2) > UDP > Speed
-# Avoid: CN/TW/HK/MO/VN/TH. Prefer EU (NL/DE/FR), US, JP, SG, KR.
-# Note: Free public nodes have short life; re-verify and replace from subscriptions daily. Extract fresh from radarhub/foxdetector/Au1rxx etc.
+=== 精选单节点完整配置 (20条) ===
+优先寿命/稳定性、Reality/Hysteria2、UDP、避开高风险地区
 
-# 1. Hysteria2 - Netherlands (high stability example)
-hysteria2://password@server:port?sni=example.com&insecure=0#NL-Hy2-Stable
-# Full: type=hysteria2, udp=true, alpn=h3. Prefer self-signed or proper cert.
+1. Hysteria2 | server: 152.70.237.123 | port: 2053 | password: maintell | sni: 152.70.237.123 | insecure: true | UDP: yes | 地区: KR
+   URI: hysteria2://maintell@152.70.237.123:2053?insecure=1&sni=152.70.237.123
 
-# 2. VLESS Reality - Germany
-vless://uuid@server:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.microsoft.com&fp=chrome&pbk=publickey&sid=shortid&type=tcp&headerType=none#DE-Reality
+2. VLESS Reality | server: 23.175.24.62 | port: 443 | uuid: f0c9d84f-f740-4652-9ebb-d9dcca00c69f | public-key: c5WKO-7R68EgLXpsoa0ShJa0jN8adOSXOiKq7Vrr6xU | short-id: a63367d06006b716 | servername: www.apple.com | fp: chrome | flow: xtls-rprx-vision | UDP: yes | 地区: US
+   YAML: type: vless, network: tcp, tls: true, reality-opts as above
 
-# 3. Hysteria2 - France
-hysteria2://pass@62.210.7.139:60111?sni=example#FR-Hy2
+3. VLESS Reality | server: 66.90.116.135 | port: 443 | uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01 | public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI | short-id: 3694f3a8e358a29d | servername: www.apple.com | fp: safari | UDP: yes | 地区: US
 
-# 4. VLESS Reality - US
-vless://uuid@us-server:443?security=reality&sni=www.apple.com&pbk=...&sid=...&type=tcp#US-Reality
+4. VLESS Reality | server: 66.90.116.78 | port: 443 | uuid: 29fa207c-e157-4aac-b0fb-1eda28031788 | public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I | short-id: e148f71a25c7f167 | servername: www.apple.com | fp: chrome | UDP: yes | 地区: US
 
-# 5. Hysteria2 - Japan (other Asia ok)
-hysteria2://pass@jp-server:443?sni=example#JP-Hy2
+5. VLESS Reality | server: 38.145.220.193 | port: 443 | uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0 | public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY | short-id: 446efed1ff571486 | servername: www.cloudflare.com | fp: firefox | UDP: yes | 地区: US
 
-# 6. Trojan - Netherlands
-trojan://password@server:443?sni=example#NL-Trojan
+6. Hysteria2 | server: 138.2.73.238 | port: 50160 | password: f87376e17da040ed04c9665ce8972930 | sni: www.bing.com | insecure: true | UDP: yes | 地区: SG
+   URI: hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=www.bing.com
 
-# 7. VLESS Reality - Singapore
-vless://uuid@sg-server:443?security=reality&sni=www.cloudflare.com&pbk=...#SG-Reality
+7. Hysteria2 | server: 13.36.234.11 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | sni: 13.36.234.11 | insecure: true | UDP: yes | 地区: FR
+   URI: hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&sni=13.36.234.11
 
-# 8. Hysteria2 - Switzerland
-hysteria2://pass@ch-server:port#CH-Hy2
+8. VLESS Reality | server: 163.128.99.186 | port: 443 | uuid: 08e8f802-15b1-4874-8ed5-724a869a359e | public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00 | short-id: 52cec7b7cc6880ad | servername: www.apple.com | fp: random | UDP: yes | 地区: US
 
-# 9. VMess TLS - Germany
-vmess://base64config#DE-VMess-TLS
+9. Trojan | server: 94.177.131.173 | port: 443 | password: UX82473651 | sni: logical-kodiak.otter826.click | skip-cert-verify: true | UDP: yes | 地区: EU
 
-# 10. Hysteria2 - UK
-hysteria2://pass@uk-server:port#UK-Hy2
+10. Shadowsocks | server: 13.38.46.30 | port: 443 | cipher: 2022-blake3-chacha20-poly1305 | password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg= | UDP: yes | 地区: EU
 
-# 11. VLESS Reality - Canada
-vless://uuid@ca-server:443?security=reality#CA-Reality
+11. Hysteria2 | server: 47.89.232.46 | port: 8443 | password: 4afd4e1b1b0edd429b10d800a1cf64a7 | sni: 47.89.232.46 | insecure: true | UDP: yes | 地区: US
 
-# 12. Hysteria2 - Sweden
-hysteria2://pass@se-server:port#SE-Hy2
+12. VLESS Reality | server: 103.137.215.121 | port: 443 | uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308 | public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA | short-id: 9de0781494911ff3 | servername: www.apple.com | fp: chrome | flow: xtls-rprx-vision | UDP: yes | 地区: SG/Asia
 
-# 13. VLESS Reality - Australia
-vless://uuid@au-server:443?security=reality#AU-Reality
+13. VLESS Reality | server: 176.122.158.11 | port: 2087 | uuid: 154c54e0-028d-4c8a-9512-7ad1588cce2a | public-key: dV6-Xn1FCpiYvbJ1o79HjMr0IJg29xacSQcaD4jeKAM | short-id: f8d85e1a92219c3c | servername: www.cloudflare.com | fp: chrome | UDP: yes | 地区: EU
 
-# 14. Hysteria2 - Finland
-hysteria2://pass@fi-server:port#FI-Hy2
+14. Hysteria2 | server: 3.16.50.88 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | sni: 3.16.50.88 | insecure: true | UDP: yes | 地区: US
+   URI: hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?insecure=1&sni=3.16.50.88
 
-# 15. Trojan Reality-like - US
-trojan://pass@us-server:443#US-Trojan
+15. VLESS WS | server: 152.69.226.63 | port: 25555 | uuid: 27c5483f-17f4-48ae-9a04-def53d88440d | network: ws | path: / | UDP: yes | 地区: KR
+   URI: vless://27c5483f-17f4-48ae-9a04-def53d88440d@152.69.226.63:25555?security=none&type=ws&path=%2F
 
-# 16. VLESS Reality - Korea
-vless://uuid@kr-server:443?security=reality#KR-Reality
+16. Shadowsocks | server: 149.88.107.47 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: SG
 
-# 17. Hysteria2 - Austria
-hysteria2://pass@at-server:port#AT-Hy2
+17. Hysteria2 | server: 66.94.121.46 | port: 443 | password: gf1:gfhysteria2024 | sni: www.broadcom.com | insecure: true | UDP: yes | 地区: US
+   URI: hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&sni=www.broadcom.com
 
-# 18. VLESS Reality - Poland
-vless://uuid@pl-server:443?security=reality#PL-Reality
+18. VLESS Reality | server: 43.163.97.118 | port: 8443 | uuid: e64815c8-fb92-47aa-874c-fe34fa750ae7 | public-key: TjScdXaEGNH7Y3-NCilenjTq2anyOMS6DNELoBGQRjc | short-id: 0123456789abcdef | servername: www.apple.com | fp: chrome | UDP: yes | 地区: Asia
 
-# 19. Hysteria2 - Italy
-hysteria2://pass@it-server:port#IT-Hy2
+19. Trojan | server: 185.14.47.138 | port: 443 | password: UX82473651 | sni: peaceful-lamprey.otter826.click | skip-cert-verify: false | UDP: yes | 地区: EU
 
-# 20. VLESS Reality - Spain
-vless://uuid@es-server:443?security=reality#ES-Reality
+20. Hysteria2 | server: 62.210.7.139 | port: 60111 | password: github.com/Alvin9999-newpac/fanqiang | sni: www.bing.com | insecure: true | UDP: yes | 地区: FR
+   URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=www.bing.com
 
-# Recommendation: Use the YAML subs for dynamic nodes. Single nodes above are templates; pull real ones from https://nodesradar.com or https://www.foxdetector.com daily for longevity.
+备注：免费节点寿命有限，请客户端测速后使用。优先 Reality 与 Hysteria2 以提升隐蔽能力。避开高风险地区优先级已尽力调整。
