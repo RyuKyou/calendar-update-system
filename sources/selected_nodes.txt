@@ -1,52 +1,55 @@
 === 精选单节点完整配置 (20条) ===
-优先寿命/稳定性、Reality/Hysteria2、UDP、避开高风险地区
+优先寿命与稳定性、Reality/Hysteria2强混淆、UDP、避开CN/TW/HK/MO/VN/TH高风险地区
+当前测试稳定度高（28/28或验证通过），适合轻度使用，免费节点建议客户端测速后使用
 
-1. Hysteria2 | server: 152.70.237.123 | port: 2053 | password: maintell | sni: 152.70.237.123 | insecure: true | UDP: yes | 地区: KR
-   URI: hysteria2://maintell@152.70.237.123:2053?insecure=1&sni=152.70.237.123
+1. Hysteria2 | server: 62.210.147.2 | port: 43115 | password: github.com/Alvin9999-newpac/fanqiang | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR | 稳定28/28
+   URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.147.2:43115?insecure=1&sni=www.microsoft.com
 
-2. VLESS Reality | server: 23.175.24.62 | port: 443 | uuid: f0c9d84f-f740-4652-9ebb-d9dcca00c69f | public-key: c5WKO-7R68EgLXpsoa0ShJa0jN8adOSXOiKq7Vrr6xU | short-id: a63367d06006b716 | servername: www.apple.com | fp: chrome | flow: xtls-rprx-vision | UDP: yes | 地区: US
-   YAML: type: vless, network: tcp, tls: true, reality-opts as above
+2. Hysteria2 | server: 62.210.124.146 | port: 22000 | password: dongtaiwang.com | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR | 稳定
+   URI: hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com
 
-3. VLESS Reality | server: 66.90.116.135 | port: 443 | uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01 | public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI | short-id: 3694f3a8e358a29d | servername: www.apple.com | fp: safari | UDP: yes | 地区: US
-
-4. VLESS Reality | server: 66.90.116.78 | port: 443 | uuid: 29fa207c-e157-4aac-b0fb-1eda28031788 | public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I | short-id: e148f71a25c7f167 | servername: www.apple.com | fp: chrome | UDP: yes | 地区: US
-
-5. VLESS Reality | server: 38.145.220.193 | port: 443 | uuid: 07a4351f-f5c8-4739-b70a-f76c08c9c9a0 | public-key: vVI2d7f6Kor_qq5G9dj9Mgl3uzN0aN9EVndPbP3y5GY | short-id: 446efed1ff571486 | servername: www.cloudflare.com | fp: firefox | UDP: yes | 地区: US
-
-6. Hysteria2 | server: 138.2.73.238 | port: 50160 | password: f87376e17da040ed04c9665ce8972930 | sni: www.bing.com | insecure: true | UDP: yes | 地区: SG
-   URI: hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1&sni=www.bing.com
-
-7. Hysteria2 | server: 13.36.234.11 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | sni: 13.36.234.11 | insecure: true | UDP: yes | 地区: FR
+3. Hysteria2 | server: 13.36.234.11 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | sni: 13.36.234.11 | insecure: true | UDP: yes | 地区: FR
    URI: hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&sni=13.36.234.11
 
-8. VLESS Reality | server: 163.128.99.186 | port: 443 | uuid: 08e8f802-15b1-4874-8ed5-724a869a359e | public-key: PoU5h5MDdFiwPAjLSl0CkT4IKS_-UzfiAajXTerGv00 | short-id: 52cec7b7cc6880ad | servername: www.apple.com | fp: random | UDP: yes | 地区: US
+4. Hysteria2 | server: 128.254.186.163 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | sni: 128.254.186.163 | insecure: true | UDP: yes | 地区: DE
+   URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337?insecure=1&sni=128.254.186.163
 
-9. Trojan | server: 94.177.131.173 | port: 443 | password: UX82473651 | sni: logical-kodiak.otter826.click | skip-cert-verify: true | UDP: yes | 地区: EU
+5. Hysteria2 | server: 104.165.205.42 | port: 8443 | password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b | sni: speedtestmark.com | insecure: true | UDP: yes | 地区: LV
+   URI: hysteria2://54d2f622-fd71-4f5f-8813-832b68f4ca3b@104.165.205.42:8443?insecure=1&sni=speedtestmark.com
 
-10. Shadowsocks | server: 13.38.46.30 | port: 443 | cipher: 2022-blake3-chacha20-poly1305 | password: +Swuws7mvR4pbA6jXQMD2jNPg0A9xX/Ozu+aHYTMdvg= | UDP: yes | 地区: EU
+6. Hysteria2 | server: 140.238.213.114 | port: 50160 | password: 84a506ca5aca505696a454d828420b3f | sni: 140.238.213.114 | insecure: true | UDP: yes | 地区: CH
+   URI: hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=140.238.213.114
 
-11. Hysteria2 | server: 47.89.232.46 | port: 8443 | password: 4afd4e1b1b0edd429b10d800a1cf64a7 | sni: 47.89.232.46 | insecure: true | UDP: yes | 地区: US
+7. Hysteria2 | server: 62.210.7.139 | port: 60111 | password: github.com/Alvin9999-newpac/fanqiang | insecure: true | UDP: yes | 地区: FR
+   URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1
 
-12. VLESS Reality | server: 103.137.215.121 | port: 443 | uuid: 7d68db13-75fc-4b2f-a2c6-e4923dc3d308 | public-key: Nc7wIydanjj4LtDZvMI6UKR5Tbt1Tl2RmCTPFVbR3EA | short-id: 9de0781494911ff3 | servername: www.apple.com | fp: chrome | flow: xtls-rprx-vision | UDP: yes | 地区: SG/Asia
+8. Hysteria2 | server: 5.129.235.85 | port: 443 | password: gf1:gfhysteria2024 | sni: speedtest.tinkoff.ru | insecure: true | UDP: yes | 地区: NL
+   URI: hysteria2://gf1%3Agfhysteria2024@5.129.235.85:443?insecure=1&sni=speedtest.tinkoff.ru
 
-13. VLESS Reality | server: 176.122.158.11 | port: 2087 | uuid: 154c54e0-028d-4c8a-9512-7ad1588cce2a | public-key: dV6-Xn1FCpiYvbJ1o79HjMr0IJg29xacSQcaD4jeKAM | short-id: f8d85e1a92219c3c | servername: www.cloudflare.com | fp: chrome | UDP: yes | 地区: EU
+9. Hysteria2 | server: 2001:bc8:32d7:17b::6 | port: 22000 | password: dongtaiwang.com | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR (IPv6)
+   URI: hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?insecure=1&sni=www.microsoft.com
 
-14. Hysteria2 | server: 3.16.50.88 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | sni: 3.16.50.88 | insecure: true | UDP: yes | 地区: US
-   URI: hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@3.16.50.88:443?insecure=1&sni=3.16.50.88
+10. Shadowsocks | server: 82.38.31.181 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL | 稳定高速
+    ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.181:8080
 
-15. VLESS WS | server: 152.69.226.63 | port: 25555 | uuid: 27c5483f-17f4-48ae-9a04-def53d88440d | network: ws | path: / | UDP: yes | 地区: KR
-   URI: vless://27c5483f-17f4-48ae-9a04-def53d88440d@152.69.226.63:25555?security=none&type=ws&path=%2F
+11. Shadowsocks | server: 169.150.210.233 | port: 8080 | cipher: rc4-md5 | password: 14fFPrbezE3HDZzsMOr6 | UDP: yes | 地区: DE
 
-16. Shadowsocks | server: 149.88.107.47 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: SG
+12. VMess | server: 193.108.117.61 | port: 1270 | uuid: 5c040f1d-45db-43bd-8d46-e4950e433735 | alterId: 0 | tls: true | servername: xmfhlpy.com | UDP: yes | 地区: DE
 
-17. Hysteria2 | server: 66.94.121.46 | port: 443 | password: gf1:gfhysteria2024 | sni: www.broadcom.com | insecure: true | UDP: yes | 地区: US
-   URI: hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&sni=www.broadcom.com
+13. Shadowsocks | server: 108.181.124.226 | port: 443 | cipher: chacha20-ietf-poly1305 | password: 6daLqV3AjUb3 | UDP: yes | 地区: NL
 
-18. VLESS Reality | server: 43.163.97.118 | port: 8443 | uuid: e64815c8-fb92-47aa-874c-fe34fa750ae7 | public-key: TjScdXaEGNH7Y3-NCilenjTq2anyOMS6DNELoBGQRjc | short-id: 0123456789abcdef | servername: www.apple.com | fp: chrome | UDP: yes | 地区: Asia
+14. Shadowsocks | server: 193.29.139.147 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
 
-19. Trojan | server: 185.14.47.138 | port: 443 | password: UX82473651 | sni: peaceful-lamprey.otter826.click | skip-cert-verify: false | UDP: yes | 地区: EU
+15. VMess | server: 193.108.119.87 | port: 1270 | uuid: 5c040f1d-45db-43bd-8d46-e4950e433735 | alterId: 0 | tls: true | servername: xmfhlpy.com | UDP: yes | 地区: DE
 
-20. Hysteria2 | server: 62.210.7.139 | port: 60111 | password: github.com/Alvin9999-newpac/fanqiang | sni: www.bing.com | insecure: true | UDP: yes | 地区: FR
-   URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=www.bing.com
+16. Shadowsocks | server: 82.38.31.47 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: oZIoA69Q8yhcQV8ka3Pa3A | UDP: yes | 地区: NL
 
-备注：免费节点寿命有限，请客户端测速后使用。优先 Reality 与 Hysteria2 以提升隐蔽能力。避开高风险地区优先级已尽力调整。
+17. Shadowsocks | server: 82.38.31.217 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+
+18. Shadowsocks | server: 82.38.31.191 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+
+19. Shadowsocks | server: 82.38.31.212 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+
+20. Shadowsocks | server: 193.29.139.235 | port: 443 | cipher: chacha20-ietf-poly1305 | password: oZIoA69Q8yhcQV8ka3Pa3A | UDP: yes | 地区: NL
+
+备注：以上节点来自当前实测高稳定池（NodesRadar等），优先欧洲地区以提升寿命。免费节点仍可能短期失效，请结合订阅使用并定期检查。优先使用Reality/Hysteria2以应对伪装需求。
