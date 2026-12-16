@@ -1,55 +1,65 @@
 === 精选单节点完整配置 (20条) ===
 优先寿命与稳定性、Reality/Hysteria2强混淆、UDP、避开CN/TW/HK/MO/VN/TH高风险地区
-当前测试稳定度高（28/28或验证通过），适合轻度使用，免费节点建议客户端测速后使用
+来源当前实测高稳定池（NodesRadar等），免费节点建议客户端测速后使用，轻度使用可维持数日
 
-1. Hysteria2 | server: 62.210.147.2 | port: 43115 | password: github.com/Alvin9999-newpac/fanqiang | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR | 稳定28/28
-   URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.147.2:43115?insecure=1&sni=www.microsoft.com
+1. VLESS Reality | server: 158.101.151.157 | port: 443 | uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a | flow: xtls-rprx-vision | sni: www.microsoft.com | fp: firefox | public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8 | short-id: 684c7531e599dec0 | UDP: yes | 地区: JP | 稳定28/28
+   URI: vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=tcp&sni=www.microsoft.com&fp=firefox&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
 
-2. Hysteria2 | server: 62.210.124.146 | port: 22000 | password: dongtaiwang.com | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR | 稳定
-   URI: hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com
+2. VLESS Reality | server: 158.101.151.157 | port: 443 | uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a | flow: xtls-rprx-vision | sni: www.microsoft.com | fp: chrome | public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8 | short-id: 684c7531e599dec0 | UDP: yes | 地区: JP | 稳定
+   URI: vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=raw&packetEncoding=xudp&sni=www.microsoft.com&fp=chrome&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8&encryption=none
 
-3. Hysteria2 | server: 13.36.234.11 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | sni: 13.36.234.11 | insecure: true | UDP: yes | 地区: FR
-   URI: hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1&sni=13.36.234.11
+3. Hysteria2 | server: 129.225.181.46 | port: 8443 | password: oracle_hy2_pass_2026 | insecure: true | UDP: yes | 地区: JP | 稳定28/28
+   URI: hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1
 
-4. Hysteria2 | server: 128.254.186.163 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | sni: 128.254.186.163 | insecure: true | UDP: yes | 地区: DE
-   URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337?insecure=1&sni=128.254.186.163
+4. Hysteria2 | server: 138.2.73.238 | port: 50160 | password: f87376e17da040ed04c9665ce8972930 | insecure: true | UDP: yes | 地区: SG | 稳定
+   URI: hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1
 
-5. Hysteria2 | server: 104.165.205.42 | port: 8443 | password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b | sni: speedtestmark.com | insecure: true | UDP: yes | 地区: LV
-   URI: hysteria2://54d2f622-fd71-4f5f-8813-832b68f4ca3b@104.165.205.42:8443?insecure=1&sni=speedtestmark.com
+5. Hysteria2 | server: 152.70.237.123 | port: 2053 | password: maintell | insecure: true | UDP: yes | 地区: KR | 稳定
+   URI: hysteria2://maintell@152.70.237.123:2053?insecure=1
 
-6. Hysteria2 | server: 140.238.213.114 | port: 50160 | password: 84a506ca5aca505696a454d828420b3f | sni: 140.238.213.114 | insecure: true | UDP: yes | 地区: CH
-   URI: hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1&sni=140.238.213.114
+6. Hysteria2 | server: 13.212.215.138 | port: 443 | password: qQe1z5kU8kN6SlKnDt9Ru3Qp | sni: vpn-sg-001.fastervpn.world | insecure: true | UDP: yes | 地区: SG
+   URI: hysteria2://qQe1z5kU8kN6SlKnDt9Ru3Qp@13.212.215.138:443?insecure=1&sni=vpn-sg-001.fastervpn.world
 
-7. Hysteria2 | server: 62.210.7.139 | port: 60111 | password: github.com/Alvin9999-newpac/fanqiang | insecure: true | UDP: yes | 地区: FR
-   URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1
+7. Hysteria2 | server: 132.226.226.189 | port: 50160 | password: 1671a252e2a97dc2bda4e515475931da | insecure: true | UDP: yes | 地区: KR
+   URI: hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1
 
-8. Hysteria2 | server: 5.129.235.85 | port: 443 | password: gf1:gfhysteria2024 | sni: speedtest.tinkoff.ru | insecure: true | UDP: yes | 地区: NL
-   URI: hysteria2://gf1%3Agfhysteria2024@5.129.235.85:443?insecure=1&sni=speedtest.tinkoff.ru
+8. Hysteria2 | server: 152.67.200.82 | port: 50160 | password: 3d7634af8cb2c6cb4bac1c0efad8b43d | sni: google.com | insecure: true | UDP: yes | 地区: KR
+   URI: hysteria2://3d7634af8cb2c6cb4bac1c0efad8b43d@152.67.200.82:50160?insecure=1&sni=google.com
 
-9. Hysteria2 | server: 2001:bc8:32d7:17b::6 | port: 22000 | password: dongtaiwang.com | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR (IPv6)
-   URI: hysteria2://dongtaiwang.com@[2001:bc8:32d7:17b::6]:22000?insecure=1&sni=www.microsoft.com
+9. Shadowsocks | server: 8.216.9.190 | port: 5555 | cipher: aes-256-gcm | password: 123456 | UDP: yes | 地区: JP | 稳定
+   URI: ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.9.190:5555
 
-10. Shadowsocks | server: 82.38.31.181 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL | 稳定高速
-    ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.181:8080
+10. Shadowsocks | server: 68.183.227.236 | port: 8080 | cipher: rc4-md5 | password: 14fFPrbezE3HDZzsMOr6 | UDP: yes | 地区: SG
+    URI: ss://cmM0LW1kNToxNGZGUHJiZXpFM0hEWnpzTU9yNg@68.183.227.236:8080
 
-11. Shadowsocks | server: 169.150.210.233 | port: 8080 | cipher: rc4-md5 | password: 14fFPrbezE3HDZzsMOr6 | UDP: yes | 地区: DE
+11. Shadowsocks | server: 68.183.235.240 | port: 8080 | cipher: rc4-md5 | password: 14fFPrbezE3HDZzsMOr6 | UDP: yes | 地区: SG
+    URI: ss://cmM0LW1kNToxNGZGUHJiZXpFM0hEWnpzTU9yNg@68.183.235.240:8080
 
-12. VMess | server: 193.108.117.61 | port: 1270 | uuid: 5c040f1d-45db-43bd-8d46-e4950e433735 | alterId: 0 | tls: true | servername: xmfhlpy.com | UDP: yes | 地区: DE
+12. VMess | server: 84.17.41.2 | port: 18000 | uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe | alterId: 0 | net: tcp | UDP: yes | 地区: US | 稳定
+    备注：多个类似配置，建议测速
 
-13. Shadowsocks | server: 108.181.124.226 | port: 443 | cipher: chacha20-ietf-poly1305 | password: 6daLqV3AjUb3 | UDP: yes | 地区: NL
+13. Hysteria2 | server: 128.254.186.213 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | skip-cert-verify: true | UDP: yes | 地区: DE | 常见稳定
+    URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?insecure=1
 
-14. Shadowsocks | server: 193.29.139.147 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+14. Hysteria2 | server: 45.67.136.51 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | skip-cert-verify: true | UDP: yes | 地区: 欧洲
+    URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@45.67.136.51:13337?insecure=1
 
-15. VMess | server: 193.108.119.87 | port: 1270 | uuid: 5c040f1d-45db-43bd-8d46-e4950e433735 | alterId: 0 | tls: true | servername: xmfhlpy.com | UDP: yes | 地区: DE
+15. VLESS | server: 109.104.152.88 | port: 52014 | uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3 | security: tls | sni: cloudflare.com | flow: xtls-rprx-vision | UDP: yes | 地区: US
+    URI: vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@109.104.152.88:52014?encryption=none&type=tcp&security=tls&sni=cloudflare.com&flow=xtls-rprx-vision
 
-16. Shadowsocks | server: 82.38.31.47 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: oZIoA69Q8yhcQV8ka3Pa3A | UDP: yes | 地区: NL
+16. Shadowsocks | server: 202.50.253.27 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: 欧洲/美国类
+    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@202.50.253.27:19999
 
-17. Shadowsocks | server: 82.38.31.217 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+17. Hysteria2 | server: 140.238.213.114 | port: 50160 | password: 84a506ca5aca505696a454d828420b3f | insecure: true | UDP: yes | 地区: CH
+    URI: hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1
 
-18. Shadowsocks | server: 82.38.31.191 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+18. Shadowsocks | server: 95.215.201.18 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: US
+    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@95.215.201.18:19999
 
-19. Shadowsocks | server: 82.38.31.212 | port: 8080 | cipher: chacha20-ietf-poly1305 | password: k1dBOmOB4oqi7Ump37a1bQ | UDP: yes | 地区: NL
+19. VMess | server: 149.88.23.207 | port: 18000 | uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe | alterId: 0 | net: tcp | UDP: yes | 地区: SG
+    备注：稳定高速候选
 
-20. Shadowsocks | server: 193.29.139.235 | port: 443 | cipher: chacha20-ietf-poly1305 | password: oZIoA69Q8yhcQV8ka3Pa3A | UDP: yes | 地区: NL
+20. Hysteria2 | server: 104.165.205.42 | port: 8443 | password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b | sni: speedtestmark.com | insecure: true | UDP: yes | 地区: LV
+    URI: hysteria2://54d2f622-fd71-4f5f-8813-832b68f4ca3b@104.165.205.42:8443?insecure=1&sni=speedtestmark.com
 
-备注：以上节点来自当前实测高稳定池（NodesRadar等），优先欧洲地区以提升寿命。免费节点仍可能短期失效，请结合订阅使用并定期检查。优先使用Reality/Hysteria2以应对伪装需求。
+备注：以上节点优先避开高风险地区，以Reality与Hysteria2为主，强调伪装与UDP。免费节点仍可能短期失效，请结合订阅使用并定期检查。建议客户端开启自动更新与测速。
