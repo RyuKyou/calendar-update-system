@@ -1,65 +1,65 @@
 === 精选单节点完整配置 (20条) ===
 优先寿命与稳定性、Reality/Hysteria2强混淆、UDP、避开CN/TW/HK/MO/VN/TH高风险地区
-来源当前实测高稳定池（NodesRadar等），免费节点建议客户端测速后使用，轻度使用可维持数日
+来源当前实测高稳定池（TelegaVPN、NodesRadar、0xRadikal等），免费节点建议客户端测速后使用，轻度使用可维持数日
 
-1. VLESS Reality | server: 158.101.151.157 | port: 443 | uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a | flow: xtls-rprx-vision | sni: www.microsoft.com | fp: firefox | public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8 | short-id: 684c7531e599dec0 | UDP: yes | 地区: JP | 稳定28/28
-   URI: vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=tcp&sni=www.microsoft.com&fp=firefox&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8
+1. VLESS Reality TCP | server: 5.161.29.23 | port: 443 | uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135 | flow: xtls-rprx-vision | sni: www.python.org | fp: firefox | public-key: IYPQm99cxRVVBmrSBHHwfcuuCLBN0VtBmVf7Ad8Gjk | short-id: f79125b987dc2e81 | UDP: yes | 地区: US | 实时验证
+   URI: vless://cdb5ab76-8610-45d9-b22d-dbb351e2b135@5.161.29.23:443?flow=xtls-rprx-vision&fp=firefox&path=%2F&pbk=IYPQm99cxRVVBmrSBHHwfcuuCLBN0VtBmVf7Ad8Gjk&security=reality&sid=f79125b987dc2e81&sni=www.python.org&type=tcp
 
-2. VLESS Reality | server: 158.101.151.157 | port: 443 | uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a | flow: xtls-rprx-vision | sni: www.microsoft.com | fp: chrome | public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8 | short-id: 684c7531e599dec0 | UDP: yes | 地区: JP | 稳定
-   URI: vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=raw&packetEncoding=xudp&sni=www.microsoft.com&fp=chrome&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8&encryption=none
+2. VLESS Reality XHTTP | server: 46.8.97.252 | port: 443 | uuid: 96184312-b7e8-4bfa-8c46-68d69dea5775 | sni: sunset.jirahs.ru | fp: firefox | public-key: LxS5WGoE2w3XFcXqMp4QptzvVZz6EPy2N6hN09tsQXw | short-id: a178 | path: /media/v11/segments | UDP: yes | 地区: DE | XHTTP优先
+   URI: vless://96184312-b7e8-4bfa-8c46-68d69dea5775@46.8.97.252:443?security=reality&encryption=none&pbk=LxS5WGoE2w3XFcXqMp4QptzvVZz6EPy2N6hN09tsQXw&fp=firefox&type=xhttp&sni=sunset.jirahs.ru&sid=a178&path=%2Fmedia%2Fv11%2Fsegments&mode=auto
 
-3. Hysteria2 | server: 129.225.181.46 | port: 8443 | password: oracle_hy2_pass_2026 | insecure: true | UDP: yes | 地区: JP | 稳定28/28
-   URI: hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1
+3. VLESS Reality TCP | server: 109.66.98.63 | port: 443 | uuid: 55bd4521-3f45-4749-9855-6f37d0140984 | flow: xtls-rprx-vision | sni: 33999at.de22.hopnode.icu | fp: firefox | public-key: HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q | short-id: 217d9020b82aa769 | UDP: yes | 地区: NL
+   URI: vless://55bd4521-3f45-4749-9855-6f37d0140984@109.66.98.63:443?security=reality&flow=xtls-rprx-vision&pbk=HTvcrX7gBbvxwZ_0Ok-P8fB_3tYJI_AxdnLi6qzpW2Q&sid=217d9020b82aa769&fp=firefox&packet-encoding=xudp&sni=33999at.de22.hopnode.icu&type=tcp
 
-4. Hysteria2 | server: 138.2.73.238 | port: 50160 | password: f87376e17da040ed04c9665ce8972930 | insecure: true | UDP: yes | 地区: SG | 稳定
+4. VLESS Reality TCP | server: 79.182.72.72 | port: 443 | uuid: cd4d6821-8096-4f63-b853-9e587d72dadc | sni: 05e8cdt.us17.tidallest.shop | fp: firefox | public-key: tuLBt4v2Pt7rkiiJfn6gDpOuAdtahtG6RaF3zqYtZzk | short-id: 3dcc6404ece5a71c | UDP: yes | 地区: US
+   URI: vless://cd4d6821-8096-4f63-b853-9e587d72dadc@79.182.72.72:443?security=reality&sni=05e8cdt.us17.tidallest.shop&fp=firefox&pbk=tuLBt4v2Pt7rkiiJfn6gDpOuAdtahtG6RaF3zqYtZzk&sid=3dcc6404ece5a71c&encryption=none&type=tcp
+
+5. Hysteria2 | server: 138.2.73.238 | port: 50160 | password: f87376e17da040ed04c9665ce8972930 | insecure: true | UDP: yes | 地区: SG | NodesRadar高稳定
    URI: hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1
 
-5. Hysteria2 | server: 152.70.237.123 | port: 2053 | password: maintell | insecure: true | UDP: yes | 地区: KR | 稳定
-   URI: hysteria2://maintell@152.70.237.123:2053?insecure=1
-
-6. Hysteria2 | server: 13.212.215.138 | port: 443 | password: qQe1z5kU8kN6SlKnDt9Ru3Qp | sni: vpn-sg-001.fastervpn.world | insecure: true | UDP: yes | 地区: SG
-   URI: hysteria2://qQe1z5kU8kN6SlKnDt9Ru3Qp@13.212.215.138:443?insecure=1&sni=vpn-sg-001.fastervpn.world
-
-7. Hysteria2 | server: 132.226.226.189 | port: 50160 | password: 1671a252e2a97dc2bda4e515475931da | insecure: true | UDP: yes | 地区: KR
-   URI: hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1
-
-8. Hysteria2 | server: 152.67.200.82 | port: 50160 | password: 3d7634af8cb2c6cb4bac1c0efad8b43d | sni: google.com | insecure: true | UDP: yes | 地区: KR
+6. Hysteria2 | server: 152.67.200.82 | port: 50160 | password: 3d7634af8cb2c6cb4bac1c0efad8b43d | sni: google.com | insecure: true | UDP: yes | 地区: KR
    URI: hysteria2://3d7634af8cb2c6cb4bac1c0efad8b43d@152.67.200.82:50160?insecure=1&sni=google.com
 
-9. Shadowsocks | server: 8.216.9.190 | port: 5555 | cipher: aes-256-gcm | password: 123456 | UDP: yes | 地区: JP | 稳定
-   URI: ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.9.190:5555
+7. Hysteria2 | server: 13.212.215.138 | port: 443 | password: qQe1z5kU8kN6SlKnDt9Ru3Qp | sni: vpn-sg-001.fastervpn.world | insecure: true | UDP: yes | 地区: SG
+   URI: hysteria2://qQe1z5kU8kN6SlKnDt9Ru3Qp@13.212.215.138:443?insecure=1&sni=vpn-sg-001.fastervpn.world
 
-10. Shadowsocks | server: 68.183.227.236 | port: 8080 | cipher: rc4-md5 | password: 14fFPrbezE3HDZzsMOr6 | UDP: yes | 地区: SG
-    URI: ss://cmM0LW1kNToxNGZGUHJiZXpFM0hEWnpzTU9yNg@68.183.227.236:8080
+8. VLESS Reality | server: 142.214.215.218 | port: 52014 | uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3 | flow: xtls-rprx-vision | sni: cloudflare.com | fp: random | public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s | short-id: d4b7e8c1a9f2b3e5 | UDP: yes | 地区: US | 0xRadikal验证
+   URI: vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@142.214.215.218:52014?flow=xtls-rprx-vision&fp=random&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp
 
-11. Shadowsocks | server: 68.183.235.240 | port: 8080 | cipher: rc4-md5 | password: 14fFPrbezE3HDZzsMOr6 | UDP: yes | 地区: SG
-    URI: ss://cmM0LW1kNToxNGZGUHJiZXpFM0hEWnpzTU9yNg@68.183.235.240:8080
+9. Hysteria2 | server: 128.254.186.38 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | skip-cert-verify: true | UDP: yes | 地区: DE | 常见稳定池
+   URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.38:13337?insecure=1
 
-12. VMess | server: 84.17.41.2 | port: 18000 | uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe | alterId: 0 | net: tcp | UDP: yes | 地区: US | 稳定
-    备注：多个类似配置，建议测速
+10. Shadowsocks | server: 216.106.178.235 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: US | 验证
+    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@216.106.178.235:19999
 
-13. Hysteria2 | server: 128.254.186.213 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | skip-cert-verify: true | UDP: yes | 地区: DE | 常见稳定
-    URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?insecure=1
+11. Hysteria2 | server: 132.226.226.189 | port: 50160 | password: 1671a252e2a97dc2bda4e515475931da | insecure: true | UDP: yes | 地区: KR
+    URI: hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1
 
-14. Hysteria2 | server: 45.67.136.51 | port: 13337 | password: 900c8c92-1979-4c7c-8f2f-63e87d53d8fe | skip-cert-verify: true | UDP: yes | 地区: 欧洲
-    URI: hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@45.67.136.51:13337?insecure=1
+12. VLESS Reality | server: 185.230.230.16 | port: 52014 | uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3 | flow: xtls-rprx-vision | sni: cloudflare.com | fp: firefox | public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s | short-id: d4b7e8c1a9f2b3e5 | UDP: yes | 地区: US
+    URI: vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@185.230.230.16:52014?flow=xtls-rprx-vision&fp=firefox&host=cloudflare.com&path=%2F&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&security=reality&sid=d4b7e8c1a9f2b3e5&sni=cloudflare.com&type=tcp
 
-15. VLESS | server: 109.104.152.88 | port: 52014 | uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3 | security: tls | sni: cloudflare.com | flow: xtls-rprx-vision | UDP: yes | 地区: US
-    URI: vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@109.104.152.88:52014?encryption=none&type=tcp&security=tls&sni=cloudflare.com&flow=xtls-rprx-vision
+13. Hysteria2 | server: 50.7.38.243 | port: 443 | password: d4ca9415f0eac7897472e1e5b86d2e96 | sni: promo.betust.net | insecure: true | UDP: yes | 地区: NL
+    URI: hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@50.7.38.243:443?insecure=1&sni=promo.betust.net
 
-16. Shadowsocks | server: 202.50.253.27 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: 欧洲/美国类
-    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@202.50.253.27:19999
+14. Shadowsocks | server: 178.93.212.144 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: CA | 验证
+    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@178.93.212.144:19999
 
-17. Hysteria2 | server: 140.238.213.114 | port: 50160 | password: 84a506ca5aca505696a454d828420b3f | insecure: true | UDP: yes | 地区: CH
-    URI: hysteria2://84a506ca5aca505696a454d828420b3f@140.238.213.114:50160?insecure=1
+15. Hysteria2 | server: 62.210.147.2 | port: 43115 | password: github.com/Alvin9999-newpac/fanqiang | sni: www.microsoft.com | insecure: true | UDP: yes | 地区: FR
+    URI: hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.147.2:43115?insecure=1&sni=www.microsoft.com
 
-18. Shadowsocks | server: 95.215.201.18 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: US
-    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@95.215.201.18:19999
+16. VLESS Reality | server: 104.164.82.74 | port: 443 | uuid: b9bfa54d-bc44-4592-a6d6-89a9665d286f | flow: xtls-rprx-vision | sni: mother-earth.fyi | fp: firefox | public-key: SbVKOeMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEU7YnRc | UDP: yes | 地区: FR
+    URI: vless://b9bfa54d-bc44-4592-a6d6-89a9665d286f@104.164.82.74:443?flow=xtls-rprx-vision&fp=firefox&host=%2F%3Ftelegram---marambashi---marambashi---marambashi&pbk=SbVKOeMjK0sIlbwg4akyBg5mL5KZwwB-ed4eEU7YnRc&security=reality&sni=mother-earth.fyi&type=tcp
 
-19. VMess | server: 149.88.23.207 | port: 18000 | uuid: f8c8dc3d-0d37-46b0-8b34-a7232882fcfe | alterId: 0 | net: tcp | UDP: yes | 地区: SG
-    备注：稳定高速候选
+17. Hysteria2 | server: 13.36.234.11 | port: 443 | password: H7mP2xY9kJ4nQ8wR5tF6vB3z | insecure: true | UDP: yes | 地区: FR | NodesRadar
+    URI: hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1
 
-20. Hysteria2 | server: 104.165.205.42 | port: 8443 | password: 54d2f622-fd71-4f5f-8813-832b68f4ca3b | sni: speedtestmark.com | insecure: true | UDP: yes | 地区: LV
-    URI: hysteria2://54d2f622-fd71-4f5f-8813-832b68f4ca3b@104.165.205.42:8443?insecure=1&sni=speedtestmark.com
+18. Shadowsocks | server: 38.68.134.17 | port: 19999 | cipher: aes-256-gcm | password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= | UDP: yes | 地区: US | 高稳定验证
+    URI: ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@38.68.134.17:19999
+
+19. Hysteria2 | server: 194.61.31.126 | port: 8446 | password: capadmf1d2526a:IsKN4g2zs8HJo5yTpNcg3YZ1 | obfs: salamander | obfs-password: NJGeudnh1XyVY5AB | sni: vpn.local | insecure: true | UDP: yes | 地区: IN
+    URI: hysteria2://capadmf1d2526a%3AIsKN4g2zs8HJo5yTpNcg3YZ1@194.61.31.126:8446?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=NJGeudnh1XyVY5AB
+
+20. VLESS Reality | server: 201.8.64.253 | port: 443 | uuid: cda0862a-0f87-4be9-8ed8-1d0c9e382839 | type: xhttp | sni: fc82dfx.nl8.h1clayd.click | fp: firefox | public-key: dtO7khFLUkpFDQOtNzo4Th4hJKLoPSY2VtD_9k4Hgiw | short-id: 7b2b1a14a6e0630d | UDP: yes | 地区: NL
+    URI: vless://cda0862a-0f87-4be9-8ed8-1d0c9e382839@201.8.64.253:443?security=reality&type=xhttp&path=%2F0616f2d729aa&packetEncoding=xudp&sni=fc82dfx.nl8.h1clayd.click&fp=firefox&sid=7b2b1a14a6e0630d&pbk=dtO7khFLUkpFDQOtNzo4Th4hJKLoPSY2VtD_9k4Hgiw&encryption=none
 
 备注：以上节点优先避开高风险地区，以Reality与Hysteria2为主，强调伪装与UDP。免费节点仍可能短期失效，请结合订阅使用并定期检查。建议客户端开启自动更新与测速。
