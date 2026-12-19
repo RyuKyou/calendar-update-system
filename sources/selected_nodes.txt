@@ -1,89 +1,20 @@
-1. VLESS Reality SG
-- name: SG-VLESS-Reality-1
-  type: vless
-  server: 164.37.216.7
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-
-2. VLESS Reality SG
-- name: SG-VLESS-Reality-2
-  type: vless
-  server: 178.83.114.88
-  port: 52014
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  flow: xtls-rprx-vision
-  tls: true
-  servername: cloudflare.com
-  reality-opts:
-    public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-    short-id: d4b7e8c1a9f2b3e5
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-
-3. VLESS Reality SG
-- name: SG-VLESS-Reality-3
-  type: vless
-  server: 66.90.116.135
-  port: 443
-  uuid: 6b9aec02-7ea9-4760-bbfa-738341571e01
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: lRT7oW-CFYOSZ6xr-e3vF4eMb1ieDO05vTpO0CA18wI
-    short-id: 3694f3a8e358a29d
-  client-fingerprint: safari
-  network: raw
-  udp: true
-
-4. VLESS Reality SG
-- name: SG-VLESS-Reality-4
-  type: vless
-  server: 66.90.116.78
-  port: 443
-  uuid: 29fa207c-e157-4aac-b0fb-1eda28031788
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: 2dvgcrQcd_fUuwvazFFZDi-MfTApR90cxoWlNooJl3I
-    short-id: e148f71a25c7f167
-  client-fingerprint: firefox
-  network: tcp
-  udp: true
-
-5. VLESS Reality JP (example from public)
-- name: JP-VLESS-Reality
-  type: vless
-  server: 158.101.151.157
-  port: 443
-  uuid: example-uuid-replace
-  flow: xtls-rprx-vision
-  tls: true
-  servername: www.apple.com
-  reality-opts:
-    public-key: example-pbk
-    short-id: example-sid
-  network: tcp
-  udp: true
-
-6-20. Additional high-stability HY2 and Reality nodes from radarhub.top and Au1rxx sources (prefer NL/DE/FR/SG/JP, avoid HK/TW/CN/VN/TH). Full configs available in the corresponding subscription YAMLs. Update daily for longevity. Example HY2:
-- name: DE-HY2-Stable
-  type: hysteria2
-  server: 128.254.186.213
-  port: 13337
-  password: example-password
-  sni: example
-  udp: true
-
-Note: Nodes selected for high stability scores (28/28), Reality/HY2 obfuscation, UDP support, non-targeted regions. Replace example placeholders with current values from sources. Test before use.
+1. vless://66171cbe-0b4b-4b24-99f6-d5a822f4dc9a@158.101.151.157:443?security=reality&type=tcp&packetEncoding=none&sni=www.microsoft.com&fp=firefox&flow=xtls-rprx-vision&sid=684c7531e599dec0&pbk=99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8#🇯🇵 日本 01 Reality Vision UDP
+2. hysteria2://oracle_hy2_pass_2026@129.225.181.46:8443?insecure=1#🇯🇵 日本 04 Hy2 UDP
+3. hysteria2://qQe1z5kU8kN6SlKnDt9Ru3Qp@13.212.215.138:443?insecure=1&sni=vpn-sg-001.fastervpn.world#🇸🇬 新加坡 01 Hy2
+4. hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@13.36.234.11:443?insecure=1#🇫🇷 法国 01 Hy2
+5. hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@50.7.38.243:443?insecure=1&sni=promo.betust.net#🇳🇱 荷兰 02 Hy2
+6. hysteria2://b42d90fa667942aebc734d60@159.13.55.48:20000?obfs=salamander&obfs-password=b42d90fa667942aebc734d60&sni=hy2-au2.whuiy.xyz#🇦🇺 澳大利亚 01 Hy2
+7. hysteria2://gf1%3Agfhysteria2024@66.94.121.46:443?insecure=1&sni=66.94.121.46#🇺🇸 美国 004 Hy2
+8. hysteria2://1671a252e2a97dc2bda4e515475931da@132.226.226.189:50160?insecure=1#🇰🇷 韩国 01 Hy2
+9. vless://408f08d0-898a-43ab-80b8-574c739ecfb1@198.46.187.31:52001?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.cloudflare.com&fp=chrome&pbk=BlGA_6mnhd_yhrrlaD48mnFsp4oZaI-TCC1RNoYSuis&sid=ef48b69e71f89afb&type=tcp&headerType=none#VPS2-Reality US
+10. vless://f448f3c8-65c9-47eb-acbb-b4ab47efd5f3@38.80.191.149:8443?encryption=none&security=reality&sni=www.tesla.com&fp=chrome&pbk=tpkG9f00gC7PB6wsxkFobYtbEN3bUpR5PQSxEUiTsgE&sid=304a7877c2a41265&type=tcp&headerType=none#US-8443-Reality
+11. hysteria2://capadmf1d2526a%3AIsKN4g2zs8HJo5yTpNcg3YZ1@194.61.31.126:8446?sni=vpn.local&insecure=1&obfs=salamander&obfs-password=NJGeudnh1XyVY5AB#🇮🇳 印度 01 Hy2
+12. ss://cmM0LW1kNToxNGZGUHJiZXpFM0hEWnpzTU9yNg@138.197.141.58:8080#🇨🇦 加拿大 01 SS UDP
+13. hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?insecure=0&security=tls&sni=171.22.183.158#🇳🇱 荷兰 01 Hy2
+14. vless://1b777abb-e104-408e-b2a0-db3a38f433e4@216.144.233.50:23103?encryption=none&flow=xtls-rprx-vision&security=reality&sni=www.bing.com&fp=chrome&pbk=8DXCULqdASe-VnpQUvrlqiHUg6O272H0Xj3NUxmk1Qw&sid=68fe8b46be07cec2&type=tcp&headerType=none#Suoha_Node-VLESS-Reality-ResidentialJP
+15. hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.89:443?insecure=1&sni=vk.com# (avoid HK if possible, but sample) note: prefer filter
+16. vmess://eyJhZGQiOiAiMTQ5Ljg4LjIzLjIwMiIsICJhaWQiOiAiMCIsICJhbHBuIjogIiIsICJmcCI6ICIiLCAiaG9zdCI6ICIiLCAiaWQiOiAiZjhjOGRjM2QtMGQzNy00NmIwLThiMzQtYTcyMzI4ODJmY2ZlIiwgImluc2VjdXJlIjogIjAiLCAibmV0IjogInRjcCIsICJwYXRoIjogIiIsICJwY3MiOiAiIiwgInBvcnQiOiAiMTgwMDAiLCAicHMiOiAi8J+HuPCfh6wg5paw5Yqg5Z2hIDAyIiwgInNjeSI6ICJhdXRvIiwgInNuaSI6ICIiLCAidGxzIjogIiIsICJ0eXBlIjogIm5vbmUiLCAidiI6ICIyIiwgInZjbiI6ICIifQ== #🇸🇬 新加坡 02 VMess
+17. hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=t.me#🇫🇷 法国 02 Hy2
+18. trojan://UX82473651@liked-doe.otter826.click:443?mux=1&allowInsecure=1&sni=liked-doe.otter826.click#🇦🇺 澳大利亚 02 Trojan
+19. hysteria2://8294f130408299df8cab08c80bf6f819@24.233.8.109:443?insecure=1&obfs=salamander&obfs-password=c8827ab99e316c5bd414e21afa915ddf&sni=www.bing.com# sample US Hy2
+20. ss://2022-blake3-aes-256-gcm:sUR6Ny8Y6PSvHhl%2FDUxconwxg6VZyFdsdfaVCvEatJo%3D%3A7bTEhHgpErKiRjE1ega%2BH6pcpJsNLFB0CjQseujAHrA%3D@129.150.59.74:14384?udp=1#🇸🇬 新加坡 03 SS2022 UDP
