@@ -1,63 +1,63 @@
-# Selected single nodes 2026-12-25. Prioritize longevity/stability, Reality/HY2 obfuscation, UDP support, avoid CN/TW/HK/MO/VN/TH. Free nodes ephemeral – test in your env for 1080p YouTube. Prefer subscriptions for longevity.
+# Selected single nodes 2026-12-26. Prioritize longevity/stability over speed. Strong obfuscation (Reality/HY2) first. Avoid CN/TW/HK/MO/VN/TH. Free nodes are ephemeral – always test in your environment. Prefer subscription sources for better longevity. UDP support prioritized. Suitable for light use ~3 days / ~10G shared.
 
-1. Hysteria2 Netherlands (radarhub tested)
-hysteria2://gf1:gfhysteria2024@5.129.235.85:443?insecure=1&sni=google.com#NL-HY2-01
+1. Hysteria2 Netherlands (tested stable)
+hysteria2://gf1:gfhysteria2024@5.129.235.85:443?insecure=1&sni=google.com#NL-HY2-Stable
 
-2. Hysteria2 France (radarhub)
+2. Hysteria2 France
 hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com#FR-HY2-01
 
-3. Hysteria2 Germany (radarhub)
+3. Hysteria2 Germany
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.146:13337?insecure=1#DE-HY2-01
 
-4. Hysteria2 Germany additional
-hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.82:13337?insecure=1&sni=128.254.186.82#DE-HY2-02
+4. VLESS Reality Germany (high obfuscation)
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@158.173.198.16:52014?encryption=none&flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&type=tcp#DE-Reality-01
 
-5. Hysteria2 France additional
-hysteria2://dongtaiwang.com@2001:bc8:32d7:17b::4:22000?insecure=1&sni=www.microsoft.com#FR-HY2-02
+5. VLESS Reality Germany 2
+vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@217.216.246.7:52014?encryption=none&flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&type=tcp#DE-Reality-02
 
 6. Hysteria2 Netherlands 2
 hysteria2://d4ca9415f0eac7897472e1e5b86d2e96@50.7.38.243:443?insecure=1&sni=promo.betust.net#NL-HY2-02
 
-7. VLESS Reality Germany (radarhub high stable)
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@158.173.198.16:52014?encryption=none&flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&type=tcp#DE-Reality-01
-
-8. VLESS Reality Germany 2
-vless://652c1a22-1b2a-42f0-8b01-16de5ca99da3@217.216.246.7:52014?encryption=none&flow=xtls-rprx-vision&security=reality&sni=cloudflare.com&fp=chrome&pbk=JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s&sid=d4b7e8c1a9f2b3e5&type=tcp#DE-Reality-02
-
-9. Shadowsocks Netherlands (UDP)
+7. Shadowsocks Netherlands (UDP)
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRdjhrYTNQYTNB@82.38.31.47:8080#NL-SS-01
 
-10. Shadowsocks Germany (UDP)
+8. Shadowsocks Germany
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@64.204.147.117:19999#DE-SS-01
 
-11. Shadowsocks UK
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.51.22:19999#UK-SS-01
+9. Hysteria2 France additional
+hysteria2://dongtaiwang.com@2001:bc8:32d7:17b::4:22000?insecure=1&sni=www.microsoft.com#FR-HY2-02
 
-12. VMess Germany (stable TLS)
-vmess://eyJ2IjoiMiIsInBzIjoiREUtVk1lc3MtMDEiLCJhZGQiOiI4Ny44My4yMzUuNiIsInBvcnQiOjExMzcxLCJpZCI6IjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsImFpZCI6MCwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiJub25lIiwidGxzIjoiIiwic25pIjoieG1maGxweS5jb20ifQ==#DE-VMess-01
-
-13. Hysteria2 France 3
-hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=google.com#FR-HY2-03
-
-14. Shadowsocks France
-ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@38.109.228.162:19999#FR-SS-01
-
-15. VLESS Reality from other verified (US style)
+10. VLESS Reality US style (strong anti-DPI)
 vless://5d35fcae-4237-4793-a486-9d10288e2e88@173.249.207.201:443?encryption=none&flow=xtls-rprx-vision&security=reality&sni=aws.amazon.com&fp=chrome&pbk=0W0qZu1-eOksQDK3kM8pcea-UzJNR4hRBY0XkPLNy2E&sid=d1c51c91c8878dc1&type=tcp#US-Reality-01
 
-16. Hysteria2 Singapore (public)
+11. Hysteria2 Singapore (Asian non-restricted)
 hysteria2://f87376e17da040ed04c9665ce8972930@138.2.73.238:50160?insecure=1#SG-HY2-01
 
-17. Shadowsocks Netherlands 2
+12. Shadowsocks UK
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@142.202.51.22:19999#UK-SS-01
+
+13. VMess Germany (TLS)
+vmess://eyJ2IjoiMiIsInBzIjoiREUtVk1lc3MtMDEiLCJhZGQiOiI4Ny44My4yMzUuNiIsInBvcnQiOjExMzcxLCJpZCI6IjVjMDQwZjFkLTQ1ZGItNDNiZC04ZDQ2LWU0OTUwZTQzMzczNSIsImFpZCI6MCwic2N5IjoiYXV0byIsIm5ldCI6InRjcCIsInR5cGUiOiJub25lIiwidGxzIjoiIiwic25pIjoieG1maGxweS5jb20ifQ==#DE-VMess-01
+
+14. Hysteria2 France 3
+hysteria2://github.com%2FAlvin9999-newpac%2Ffanqiang@62.210.7.139:60111?insecure=1&sni=google.com#FR-HY2-03
+
+15. Shadowsocks France
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@38.109.228.162:19999#FR-SS-01
+
+16. Shadowsocks Netherlands 2
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.216:8080#NL-SS-02
 
-18. VMess France
+17. VMess France
 vmess://eyJ2IjoiMiIsInBzIjoiRlItVk1lc3MtMDEiLCJhZGQiOiI0Ni4xMDUuMjIyLjE1NiIsInBvcnQiOjEyNzAsImlkIjoiNWMwNDBmMWQtNDVkYi00M2JkLThkNDYtZTQ5NTBlNDMzNzM1IiwiYWlkIjowLCJzY3kiOiJhdXRvIiwibmV0IjoidGNwIiwidHlwZSI6Im5vbmUiLCJ0bHMiOiIiLCJzbmkiOiJ4bWZobHB5LmNvbSJ9#FR-VMess-01
 
-19. Shadowsocks Switzerland
+18. Shadowsocks Switzerland
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0=@23.166.88.134:19999#CH-SS-01
 
-20. Hysteria2 Netherlands 3
+19. Hysteria2 Germany 2
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.82:13337?insecure=1&sni=128.254.186.82#DE-HY2-02
+
+20. Hysteria2 Netherlands 3 (backup)
 hysteria2://gf1:gfhysteria2024@5.129.235.85:443?insecure=1#NL-HY2-03
 
-# Notes: All selected avoid high-risk regions (CN/TW/HK/MO/VN/TH). HY2/Reality prioritized for obfuscation and longevity under DPI. UDP supported by HY2/SS/VMess. Quota typical free shared ~light use few days. Re-verify daily as free nodes change. For best longevity use the subscription sources. Test for YouTube 1080p in your network. Sources mainly radarhub.top tested configs.
+# Notes: All nodes avoid high-risk regions. Reality and Hysteria2 prioritized for better DPI resistance and potential longer usability. Free shared nodes typically support light use for a few days. Always verify current availability and speed for 1080p YouTube in your network. Subscriptions from urls.txt offer better long-term viability through auto-updates.
