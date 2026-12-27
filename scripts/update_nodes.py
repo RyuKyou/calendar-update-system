@@ -16,7 +16,7 @@ import requests, yaml
 VALID_NETWORKS = {"tcp", "udp", "ws", "http", "h2", "grpc", "raw"}
 CONNECT_TIMEOUT = 6.0
 MAX_WORKERS = 40
-MAX_NODES = 300
+MAX_NODES = 360
 CN_PROBE_MAX_AGE_HOURS = 36
 REALITY_PBK_RE = re.compile(r"^[A-Za-z0-9_-]{40,50}={0,2}$")
 # Xray/mihomo: short-id hex, length 0..16 and typically even; empty allowed
@@ -38,6 +38,11 @@ BLOCKED_EXIT_CC = {"CN", "HK", "MO"}
 PROTOCOL_RANK = {"anytls": 0, "hysteria2": 1, "hysteria": 1, "hy2": 1, "vless": 2, "trojan": 3,
     "tuic": 4, "wireguard": 5, "ss": 20, "shadowsocks": 20, "ssr": 20, "shadowsocksr": 20, "vmess": 20}
 DEFAULT_PROTOCOL_RANK = 10
+# Advanced protocols: protect slots; UDP-based must not require TCP success
+PREFERRED_TYPES = {"anytls", "hysteria2", "hysteria", "hy2"}
+# Reserve at least this many preferred slots when available (rest can be vless/trojan)
+MIN_PREFERRED_RATIO = 0.28  # ~28% of hard cap
+MIN_PREFERRED_FLOOR = 50
 PREFERRED_CC_RANK = {"US": 0, "CA": 1, "NO": 2, "SG": 3}
 CC_ZH = {"US": "美國", "CA": "加拿大", "NO": "挪威", "SG": "新加坡", "JP": "日本", "KR": "韓國",
     "DE": "德國", "GB": "英國", "FR": "法國", "NL": "荷蘭", "FI": "芬蘭", "SE": "瑞典",
@@ -109,6 +114,12 @@ def region_priority(p):
     return PREFERRED_CC_RANK.get(detect_cc(p), 100)
 def type_priority(p):
     return PROTOCOL_RANK.get(str(p.get("type") or "").strip().lower(), DEFAULT_PROTOCOL_RANK)
+
+def is_preferred(p) -> bool:
+    return str(p.get("type") or "").strip().lower() in PREFERRED_TYPES
+
+def preferred_quota(cap: int) -> int:
+    return max(MIN_PREFERRED_FLOOR, int(cap * MIN_PREFERRED_RATIO))
 def latency_emoji(ms):
     if ms < 150: return "🟢"
     if ms < 400: return "🟡"
@@ -657,7 +668,7 @@ def build_config(selected, cap):
         f"# Ryukyou nodes | updated {now} | count={len(unique)} | hard_cap={cap} | "
         f"Beyond[Be]={stats['beyond']} | lights={dict(lights)} | regions={dict(regions)} | "
         f"anytls={stats['anytls']} hy2={stats['hy2']} vless={stats['vless']} trojan={stats['trojan']} low={stats['low']}\n"
-        f"# upload_direct={stats['upload']} | direct_simple_tcp_after_Be | no ss/ssr/vmess | reality short-id validated\n"
+        f"# upload_direct={stats['upload']} | direct_soft_tcp+preferred_quota | no ss/ssr/vmess | reality short-id validated\n"
     )
     return header + yaml.dump(cfg, allow_unicode=True, sort_keys=False, default_flow_style=False)
 
@@ -759,10 +770,21 @@ def main():
         if t and t not in UPLOAD_KEEP and t not in ("wireguard",):
             continue
         dir_kept.append(p)
-    print(f"Direct after geo+proto: {len(dir_kept)}; simple TCP probe ...")
-    dir_alive = probe_alive(dir_kept)
-    dir_alive.sort(key=lambda x: (type_priority(x[0]), x[1]))
-    print(f"Direct TCP reachable: {len(dir_alive)}")
+    print(f"Direct after geo+proto: {len(dir_kept)}; simple TCP probe (preferred soft-keep) ...")
+    dir_tcp = {proxy_key(p): ms for p, ms in probe_alive(dir_kept)}
+    dir_alive = []  # list[(proxy, ms)]
+    soft_keep = 0
+    for p in dir_kept:
+        k = proxy_key(p)
+        ms = dir_tcp.get(k)
+        if ms is not None:
+            dir_alive.append((p, ms))
+        elif is_preferred(p):
+            # Hy2 is UDP; TCP miss must not discard advanced protocols from trusted sources
+            dir_alive.append((p, 9999.0))
+            soft_keep += 1
+    dir_alive.sort(key=lambda x: (0 if is_preferred(x[0]) else 1, type_priority(x[0]), x[1]))
+    print(f"Direct kept: {len(dir_alive)} (tcp_ok={len(dir_tcp)} preferred_soft={soft_keep})")
 
     web_dedup, seen_w = [], set()
     for p in web_proxies:
@@ -781,6 +803,14 @@ def main():
     print("Web overseas TCP probe ...")
     alive = probe_alive(web_geo)
     print(f"Web TCP reachable: {len(alive)}")
+    alive_keys = {proxy_key(p) for p, _ in alive}
+    web_preferred_soft = []
+    for p in web_geo:
+        if proxy_key(p) in alive_keys:
+            continue
+        if is_preferred(p):
+            web_preferred_soft.append(p)
+    print(f"Web preferred soft-keep (TCP fail but advanced proto): {len(web_preferred_soft)}")
     candidates, skipped_proto = [], 0
     for p, ms in alive:
         if str(p.get("type") or "").lower() in SKIP_PATH_PROBE_TYPES:
@@ -829,60 +859,98 @@ def main():
     web_selected = select_usable(alive, path_map, deep, cap)
     print(f"Web deep selected: {len(web_selected)}")
 
-    # Final merge: 1 Be  2 direct TCP  3 upload/tg  4 other web ; cap 300
+    # Final merge with protocol diversity:
+    # Prefer advanced protocols (anytls/hy2); soft-keep when TCP probe fails (UDP).
+    # Order within each wave: preferred first, then others.
+    pq = preferred_quota(cap)
     selected, seen_final = [], set()
+    pref_count = 0
 
-    def _try_add(p, o_ms, be_ms, is_upload):
+    def _try_add(p, o_ms, be_ms, is_upload, force_pref_slot=False):
+        nonlocal pref_count
         if len(selected) >= cap:
             return False
         k = proxy_key(p)
         if k in seen_final:
             return False
-        if str(p.get("type") or "").lower() in DROP_TYPES:
+        t = str(p.get("type") or "").lower()
+        if t in DROP_TYPES:
+            return False
+        pref = t in PREFERRED_TYPES
+        # Once preferred quota filled, still allow preferred; but when full cap,
+        # prefer not to flood remaining seats with vless if we still need preferred
+        if (not pref) and (not force_pref_slot) and pref_count < pq and len(selected) >= cap - (pq - pref_count):
+            # leave seats for later preferred waves
             return False
         seen_final.add(k)
         selected.append((p, o_ms, be_ms, is_upload))
+        if pref:
+            pref_count += 1
         return True
 
-    be_added = 0
-    for item in web_selected:
-        p, o_ms, be_ms = item[0], item[1], item[2]
-        if be_ms is None:
-            continue
-        if _try_add(p, o_ms, be_ms, False):
-            be_added += 1
-    print(f"Merge Be: {be_added}")
+    def _wave(items, label):
+        """items: iterable of (p, o_ms, be_ms, is_upload)"""
+        items = list(items)
+        items.sort(key=lambda x: (0 if is_preferred(x[0]) else 1, type_priority(x[0])))
+        n = 0
+        for p, o_ms, be_ms, is_upload in items:
+            if _try_add(p, o_ms, be_ms, is_upload):
+                n += 1
+        print(f"Merge {label}: {n}")
+        return n
 
-    dir_added = 0
+    # 1) Be preferred, then Be others
+    be_items = [(item[0], item[1], item[2], False) for item in web_selected if item[2] is not None]
+    be_added = _wave(be_items, "Be")
+
+    # 2) Direct trusted sources (TCP or preferred soft)
+    dir_items = []
     for p, ms in dir_alive:
         p = dict(p)
         p["_direct"] = True
-        if _try_add(p, float(ms), None, True):
-            dir_added += 1
-    print(f"Merge direct: {dir_added}")
+        dir_items.append((p, float(ms), None, True))
+    dir_added = _wave(dir_items, "direct")
 
-    up_added = 0
-    for p in prio_geo:
-        if _try_add(p, 0.0, None, True):
-            up_added += 1
-    print(f"Merge upload/tg: {up_added}")
+    # 3) Upload / TG (no probe) — your hand-picked nodes
+    up_items = [(p, 0.0, None, True) for p in prio_geo]
+    up_added = _wave(up_items, "upload/tg")
 
-    web_added = 0
-    for item in web_selected:
-        p, o_ms, be_ms = item[0], item[1], item[2]
-        if be_ms is not None:
-            continue
-        if _try_add(p, o_ms, be_ms, False):
-            web_added += 1
-    print(f"Merge other-web: {web_added}")
+    # 4) Web preferred that failed TCP (soft)
+    soft_items = [(p, 9999.0, None, False) for p in web_preferred_soft]
+    soft_added = _wave(soft_items, "web-preferred-soft")
+
+    # 5) Other web selected (non-Be)
+    web_items = [(item[0], item[1], item[2], False) for item in web_selected if item[2] is None]
+    web_added = _wave(web_items, "other-web")
+
+    # If still under preferred quota, try to backfill preferred from anywhere left
+    if pref_count < pq:
+        backfill = []
+        for p, ms in dir_alive:
+            if is_preferred(p):
+                pp = dict(p); pp["_direct"] = True
+                backfill.append((pp, float(ms), None, True))
+        for p in prio_geo:
+            if is_preferred(p):
+                backfill.append((p, 0.0, None, True))
+        for p in web_preferred_soft:
+            backfill.append((p, 9999.0, None, False))
+        for item in web_selected:
+            if is_preferred(item[0]):
+                backfill.append((item[0], item[1], item[2], False))
+        bf = _wave(backfill, "preferred-backfill")
+    else:
+        bf = 0
 
     if len(selected) > cap:
-        selected.sort(key=lambda x: (type_priority(x[0]), 0 if x[2] is not None else 1))
+        # Drop non-preferred first, then weaker protocols
+        selected.sort(key=lambda x: (0 if is_preferred(x[0]) else 1, type_priority(x[0]), 0 if x[2] is not None else 1))
         selected = selected[:cap]
+        pref_count = sum(1 for x in selected if is_preferred(x[0]))
 
     print(
-        f"Final selected: {len(selected)}/{cap} "
-        f"(be={be_added} direct={dir_added} upload={up_added} web={web_added})"
+        f"Final selected: {len(selected)}/{cap} preferred={pref_count}/{pq} "
+        f"(be={be_added} direct={dir_added} upload={up_added} soft={soft_added} web={web_added} bf={bf})"
     )
     (out_dir / "clash_clean.yaml").write_text(build_config(selected, cap), encoding="utf-8")
     be_n = sum(1 for x in selected if (not x[3]) and x[2] is not None)
@@ -891,7 +959,7 @@ def main():
     sticky_kept = sum(1 for x in selected if proxy_key(x[0]) in prev_keys)
     (out_dir / "nodes_stats.txt").write_text(
         f"updated={datetime.now(timezone.utc).isoformat()}\nsource_urls={len(web_entries)}\n"
-        f"final_count={len(selected)} upload_direct={up_n} final_beyond_Be={be_n} hard_cap={cap} direct_tcp={dir_added}\n"
+        f"final_count={len(selected)} upload_direct={up_n} final_beyond_Be={be_n} hard_cap={cap} direct_tcp={dir_added} preferred={pref_count}\n"
         f"deep_pass={len(deep)} path_ok={len(path_map)} sticky_seed={len(prev_final)} sticky_kept={sticky_kept}\n"
         f"types={dict(type_c)}\n", encoding="utf-8")
     print(f"Sticky kept: {sticky_kept}/{len(prev_final)}"); print("Done.")
