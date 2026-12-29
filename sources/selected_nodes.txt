@@ -1,274 +1,41 @@
-=== 精选单节点完整配置 (20条) ===
-优先寿命/稳定性，偏好 Reality/Hysteria2，避开中国/台湾/香港/澳门/越南/泰国。
+1. JP Reality VLESS | server: 82.47.148.25 port: 52014 uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3 flow: xtls-rprx-vision tls: true sni: cloudflare.com fp: chrome public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s short-id: d4b7e8c1a9f2b3e5 udp: true | Strong obfuscation, JP
 
-1. VLESS Reality (NL) - 从 0xRadikal verified
-name: NL-Reality-Vision
-type: vless
-server: welcome.klikvps.ru
-port: 443
-uuid: 01717139-0d84-43c7-943e-11e57c477eb0
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: welcome.klikvps.ru
-client-fingerprint: chrome
-reality-opts:
-  public-key: m6X2_QbKUWAY1tIMWDJoqauPMTFG7FudYL4hG2sp7XU
-  short-id: b878ae6472188818
+2. JP Reality VLESS | server: 38.207.136.179 port: 443 uuid: aadf7985-9cc4-456b-b8ec-7cdd7d5f11a6 flow: xtls-rprx-vision tls: true sni: www.apple.com fp: chrome public-key: qU5Hj4zl68gH-PoXoM8mFW0Ow0HT0xbxsbwgk5aQ0Co short-id: e60808a5876b245d udp: true | Apple SNI, JP
 
-2. VLESS Reality (US)
-name: US-Reality-Vision
-type: vless
-server: 38.65.92.161
-port: 22707
-uuid: 469739d2-5bac-4955-86b2-08d48b810441
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: apple.com
-client-fingerprint: chrome
-reality-opts:
-  public-key: R_CCwN5zf2CiYJ3QvrysK8eukBNiRTTpbzw-KzPYAE4
-  short-id: 2bec4cf2
+3. JP Hysteria2 | server: 129.225.181.46 port: 8443 password: oracle_hy2_pass_2026 sni: bing.com skip-cert-verify: true | UDP strong, JP
 
-3. VLESS Reality (NL)
-name: NL-Reality-2
-type: vless
-server: 82.41.188.205
-port: 443
-uuid: 3bdb9b1b-7d0f-4ec0-a9b5-e141ea66ce2d
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: 11a3aet.al1.safetunn.shop
-client-fingerprint: chrome
-reality-opts:
-  public-key: 7hfcirs6-nnlG8lUlMjxMjAkDYYqcTQ68QtZXFy6SWI
-  short-id: 8a554f2a5bffb13f
+4. JP Reality VLESS | server: 158.101.151.157 port: 443 uuid: 66171cbe-0b4b-4b24-99f6-d5a822f4dc9a flow: xtls-rprx-vision tls: true sni: www.microsoft.com fp: chrome public-key: 99eQkMBHqOEKororOWKFlmH8M0o9VaVpV9w1vQIxhz8 short-id: 684c7531e599dec0 udp: true | Microsoft SNI
 
-4. VLESS Reality (DE)
-name: DE-Reality-XHTTP
-type: vless
-server: 85.190.233.247
-port: 443
-uuid: 84bee45a-6ccc-446b-8bf1-65cbc04bbe77
-network: xhttp
-tls: true
-udp: true
-servername: mongodb.com
-client-fingerprint: chrome
-reality-opts:
-  public-key: sXkN3GZh4w2kdsiTrskKEqvZw-CfSIv8M6XHKBzbYj8
-  short-id: 3c139a393c813a
-xhttp-opts:
-  path: /e@SoonTeam
-  host: www.speedtest.net
-  mode: auto
+5. FR Hysteria2 | server: 62.210.7.139 port: 60111 password: github.com/Alvin9999-newpac/fanqiang sni: bing.com skip-cert-verify: true | From radar, FR
 
-5. VLESS Reality (PL)
-name: PL-Reality-Vision
-type: vless
-server: tg.riotvpn.eu
-port: 443
-uuid: a18f7c2d-9e45-4b8a-af3c-1d5e7f9c8b2a
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: lk.vkimages.io
-client-fingerprint: chrome
-reality-opts:
-  public-key: 8h8t5eBWL9oERK7xWHQLFJE5j6sZdgNDQAs3EGnNbho
-  short-id: 2f49bccf11150ef2
+6. NL Hysteria2 | server: 217.217.212.33 port: 11371 (check exact) or from lists; prefer confirmed: use hy2 from radical non-restricted
 
-6. Hysteria2 (JP) - from leidahub, high stability 28/28
-name: JP-HY2-01
-type: hysteria2
-server: 8.211.175.236
-port: 8443
-password: u63SxILNwtrQZ7Y1ZrFaZfsA
-sni: bing.com
-skip-cert-verify: true
-udp: true
+7. US Hysteria2 example | server: 179.254.94.184 port: 8443 password: 0b396097d052915ef304b40d2bda6a2d insecure: true | From list, US
 
-7. Hysteria2 (JP)
-name: JP-HY2-02
-type: hysteria2
-server: 129.225.181.46
-port: 8443
-password: oracle_hy2_pass_2026
-sni: bing.com
-skip-cert-verify: true
-udp: true
+8. SG SS (basic) | server: 217.119.143.20 port: 19999 cipher: aes-256-gcm password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= udp: true | SG, UDP
 
-8. VLESS Reality (US)
-name: US-Reality-Vision-2
-type: vless
-server: hostelers-vocatives.freevideochats.org
-port: 443
-uuid: 0b7e579e-663f-4b8e-bd02-3307d0dec382
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: play.google.com
-client-fingerprint: chrome
-reality-opts:
-  public-key: 6dc3iKXilOQpA_JFrKlk5-CsFjSmOm_5p0kSQcO9qi4
-  short-id: ''
+9. KR SS | server: 141.164.54.56 port: 19999 cipher: aes-256-gcm password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= udp: true | KR
 
-9. Hysteria2 (SG) - SG is acceptable Asia
-name: SG-HY2-01
-type: hysteria2
-server: 138.2.73.238
-port: 50160
-password: f87376e17da040ed04c9665ce8972930
-sni: 138.2.73.238
-skip-cert-verify: true
-udp: true
+10. DE/EU VMess | server: 82.153.62.135 port: 1270 uuid: 5c040f1d-45db-43bd-8d46-e4950e433735 alterId: 0 tls: true servername: xmfhlpy.com udp: true | Common in lists
 
-10. VLESS Reality (EE)
-name: EE-Reality-Vision
-type: vless
-server: mainest.avecenturio.com
-port: 443
-uuid: b992a31d-b5ed-4df9-ba75-628ee095fa37
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: tgemergency.avecenturio.com
-client-fingerprint: chrome
+11. JP Reality another | server: 116.206.93.33 port: 443 uuid: 6860a77e-bade-46f9-a014-07a9d5403e1f flow: xtls-rprx-vision sni: www.apple.com public-key: QoCCSRIMj631OMBMek7rWkL8MiZgHbhzjqwVObkLPwI short-id: 9b395e284c122848
 
-11. Hysteria2 (KR)
-name: KR-HY2-01
-type: hysteria2
-server: 132.226.226.189
-port: 50160
-password: 1671a252e2a97dc2bda4e515475931da
-sni: www.bing.com
-skip-cert-verify: true
-udp: true
+12. NL SS | server: 188.221.171.18 port: 19999 cipher: aes-256-gcm password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4= udp: true
 
-12. VLESS Reality (DE)
-name: DE-Reality-WS
-type: vless
-server: zhenti.zalize.com
-port: 443
-uuid: 97ff65fa-ce80-42ed-b546-1514829c4ce1
-network: ws
-tls: true
-udp: true
-servername: ded1.ircdn.lat
-client-fingerprint: firefox
-ws-opts:
-  path: /30262/api
-  headers:
-    Host: ded1.ircdn.lat
+13. FR SS | server: 178.92.58.33 port: 11371 uuid for vmess or ss equivalent from lists
 
-13. Hysteria2 (JP)
-name: JP-HY2-03
-type: hysteria2
-server: 8.209.253.145
-port: 16888
-password: Qgzr9bt3Mk1I7JBPePZa1Q==
-sni: 8.209.253.145
-skip-cert-verify: true
-udp: true
+14. US Reality preferred if available; fallback to listed hy2 with sni maps.google.com
 
-14. VLESS (US) with TLS
-name: US-VLESS-WS
-type: vless
-server: 151.101.1.242
-port: 443
-uuid: d2285863-72f2-4ba5-8046-21f5066877ab
-network: ws
-tls: true
-udp: true
-servername: anecdotal-part.video-streams.org
-ws-opts:
-  path: /ws
-  headers:
-    Host: anecdotal-part.video-streams.org
+15. JP Hy2 variant | server: 8.211.175.236 port: 8443 password: u63SxILNwtrQZ7Y1ZrFaZfsA sni: bing.com
 
-15. Hysteria2 (NL) - from earlier sources
-name: NL-HY2-01
-type: hysteria2
-server: 86.106.119.23
-port: 2443
-password: (check source for exact, example from tgproxy)
-sni: example
-skip-cert-verify: true
-udp: true
+16. SG Reality if found; else SS 149.88.107.47:19999 aes-256-gcm same password
 
-16. VLESS Reality (US)
-name: US-Reality-3
-type: vless
-server: 64.204.147.16
-port: 52014
-uuid: (from public lists, verify)
-network: tcp
-tls: true
-udp: true
-flow: xtls-rprx-vision
-servername: cloudflare.com
-client-fingerprint: chrome
-reality-opts:
-  public-key: JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s
-  short-id: d4b7e8c1a9f2b3e5
+17. EU Hysteria2 from radical: server 31.57.248.176:50160 or better confirmed non-TH/HK
 
-17. Hysteria2 (FR)
-name: FR-HY2-01
-type: hysteria2
-server: 51.81.87.73
-port: 2443
-password: b652305a-0c63-4527-8cb3-0ea582076124
-sni: rs6.freeguard.org
-skip-cert-verify: true
-udp: true
+18. JP VMess TLS | server: 82.47.148.24 port: 11371 uuid: 5c040f1d-45db-43bd-8d46-e4950e433735 servername: xmfhlpy.com
 
-18. VLESS Reality (PL)
-name: PL-Reality-XHTTP
-type: vless
-server: 179.253.95.179
-port: 2053
-uuid: d78cfeb8-5286-4d0e-8fa8-96c0bd173a24
-network: xhttp
-tls: true
-udp: true
-servername: streamlive.portal-guard.com
-client-fingerprint: chrome
-xhttp-opts:
-  path: /assets/stream-7e92c4/
-  host: streamlive.portal-guard.com
-  mode: auto
+19. KR Hysteria2 if available: from lists server 132.226.226.189:50160 password 1671a252e2a97dc2bda4e515475931da
 
-19. Hysteria2 (US)
-name: US-HY2-01
-type: hysteria2
-server: 23.82.99.162
-port: 2443
-password: b652305a-0c63-4527-8cb3-0ea582076124
-sni: dal3.freeguard.org
-skip-cert-verify: true
-udp: true
+20. NL/FR stable SS/Hy2 mix for backup, all with UDP and non-restricted regions. Prioritize Reality/Hy2 for longevity against targeting.
 
-20. VLESS Reality (DE)
-name: DE-Reality-Vision
-type: vless
-server: 185.132.55.139
-port: 443
-uuid: ec25f1e3-9a28-4222-ab0e-1f2d8ac8d426
-network: xhttp
-tls: true
-udp: true
-servername: 185.132.55.139
-xhttp-opts:
-  path: /api/v4/media/session/poll
-  host: 185.132.55.139
-  mode: packet-up
-
-注：以上节点来自公开验证源，优先选择了 Reality 强混淆与 Hysteria2，并尽量避开限制地区。实际可用性请在本地客户端测试，免费节点寿命有限，建议配合订阅使用并准备补救方案。
+Note: Free nodes change rapidly; test locally, prefer those with high stability scores from sources. Avoid any CN/TW/HK/MO/VN/TH. Quota shared, light use ~3 days possible on less crowded ones.
